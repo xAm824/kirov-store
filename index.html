@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Вятка Техно — Витрина</title>
-    <script src="https://telegram.org"></script>
     <style>
         :root {
             --bg-color: #f4f6f9;
@@ -142,12 +141,6 @@
     <div class="catalog" id="catalog"></div>
 
     <script>
-        // Безопасное подключение Telegram (не ломается без VPN)
-        const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-        if (tg) {
-            tg.expand();
-        }
-
         // ТВОЙ НИК В ТЕЛЕГРАМЕ (без символа @)
         const SELLER_USERNAME = "ТВОЙ_НИК_В_ТГ";
 
@@ -210,13 +203,9 @@
         function orderItem(name, price) {
             const text = encodeURIComponent(`Привет! Хочу заказать из витрины (Киров):\n— ${name} за ${price} ₽`);
             const url = `https://t.me{MaXiLaRd}?text=${text}`;
-            
-            if (tg && tg.openTelegramLink) {
-                tg.openTelegramLink(url);
-            } else {
-                window.open(url, '_blank');
-            }
+            window.open(url, '_blank');
         }
     </script>
+    <script src="https://telegram.org" async onload="if(window.Telegram && window.Telegram.WebApp){window.Telegram.WebApp.expand();}"></script>
 </body>
 </html>
