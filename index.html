@@ -11,9 +11,9 @@
             --card-bg: #ffffff;
             --text-main: #1c1c1e;
             --text-sec: #6e6e73;
-            --accent-red: #d92b2b;   /* Дымковский красный */
-            --accent-blue: #1a5fb4;  /* Вятский синий */
-            --accent-gold: #e5a50a;  /* Золотой акцент */
+            --accent-red: #d92b2b;
+            --accent-blue: #1a5fb4;
+            --accent-gold: #e5a50a;
         }
 
         body {
@@ -24,7 +24,6 @@
             padding: 0 0 80px 0;
         }
 
-        /* Шапка в стиле Кирова / Дымковской росписи */
         .header {
             background: var(--card-bg);
             padding: 16px;
@@ -53,12 +52,13 @@
             color: var(--text-sec);
         }
 
-        /* Сетка товаров */
         .catalog {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 12px;
             padding: 14px;
+            max-width: 600px;
+            margin: 0 auto;
         }
 
         .card {
@@ -142,21 +142,23 @@
     <div class="catalog" id="catalog"></div>
 
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand(); // Разворачиваем на весь экран
+        // Безопасное подключение Telegram (не ломается без VPN)
+        const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+        if (tg) {
+            tg.expand();
+        }
 
         // ТВОЙ НИК В ТЕЛЕГРАМЕ (без символа @)
         const SELLER_USERNAME = "ТВОЙ_НИК_В_ТГ";
 
-        // СПИСОК ТОВАРОВ (можешь менять и добавлять свои)
+        // СПИСОК ТОВАРОВ
         const products = [
             {
                 id: 1,
                 name: "AirPods 4 (Люкс)",
                 desc: "Чистый звук, анимация при подключении, отличный микрофон.",
                 price: 2490,
-                emoji: "🎧" 
-                // Чтобы вставить фото, замени emoji на ссылку: image: "https://..."
+                emoji: "🎧"
             },
             {
                 id: 2,
