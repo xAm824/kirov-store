@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ВЯТКА.STORE 43 — Гаджеты в Кирове</title>
+    <title>ВЯТКА.TECH 43 — Гаджеты и аксессуары в Кирове</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #09090c;
-            --bg-card: rgba(21, 21, 28, 0.92);
-            --bg-elevated: #1f1f29;
+            --bg-main: #08080a;
+            --bg-card: rgba(18, 18, 24, 0.92);
+            --bg-elevated: #1c1c24;
             --text-main: #ffffff;
-            --text-sec: #9494a3;
+            --text-sec: #8e8e9e;
             --dymka-red: #ff2a4b;
             --dymka-blue: #2979ff;
             --dymka-gold: #ffb800;
@@ -34,7 +34,7 @@
             min-height: 100vh;
         }
 
-        /* Дымковский геометрический узор на фоне по всей странице */
+        /* Дымковский узор + техническая сетка Nothing */
         .dymka-bg {
             position: fixed;
             inset: 0;
@@ -42,16 +42,15 @@
             pointer-events: none;
             opacity: 0.22;
             background-image:
-                radial-gradient(circle at 24px 24px, var(--dymka-red) 4px, transparent 5px),
+                radial-gradient(circle at 24px 24px, var(--dymka-red) 3.5px, transparent 4.5px),
                 radial-gradient(circle at 24px 24px, transparent 9px, var(--dymka-gold) 10px, transparent 11px),
-                radial-gradient(circle at 72px 72px, var(--dymka-blue) 5px, transparent 6px),
+                radial-gradient(circle at 72px 72px, var(--dymka-blue) 4.5px, transparent 5.5px),
                 radial-gradient(circle at 72px 72px, transparent 11px, var(--dymka-emerald) 12px, transparent 13px),
-                linear-gradient(45deg, rgba(255, 42, 75, 0.15) 1px, transparent 1px),
-                linear-gradient(-45deg, rgba(41, 121, 255, 0.15) 1px, transparent 1px);
-            background-size: 96px 96px, 96px 96px, 96px 96px, 96px 96px, 48px 48px, 48px 48px;
+                radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+            background-size: 96px 96px, 96px 96px, 96px 96px, 96px 96px, 24px 24px;
         }
 
-        /* Парящие дымковские символы по бокам */
+        /* Парящие дымковские образы по бокам */
         .dymka-floats {
             position: fixed;
             inset: 0;
@@ -65,18 +64,18 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            opacity: 0.35;
+            opacity: 0.34;
             animation: floatToy 7s ease-in-out infinite;
         }
 
         .float-toy svg {
-            width: 54px;
-            height: 54px;
+            width: 52px;
+            height: 52px;
             filter: drop-shadow(0 0 12px rgba(255, 42, 75, 0.4));
         }
 
         .float-toy span {
-            font-family: 'Unbounded', sans-serif;
+            font-family: 'JetBrains Mono', monospace;
             font-size: 9px;
             letter-spacing: 1px;
             color: var(--dymka-gold);
@@ -84,31 +83,28 @@
             text-transform: uppercase;
         }
 
-        .toy-1 { top: 18%; left: 4%; animation-delay: 0s; }
-        .toy-2 { top: 55%; left: 6%; animation-delay: 2s; }
-        .toy-3 { top: 24%; right: 4%; animation-delay: 1s; }
-        .toy-4 { top: 62%; right: 6%; animation-delay: 3.5s; }
+        .toy-1 { top: 20%; left: 3%; animation-delay: 0s; }
+        .toy-2 { top: 58%; left: 5%; animation-delay: 2s; }
+        .toy-3 { top: 25%; right: 3%; animation-delay: 1s; }
+        .toy-4 { top: 64%; right: 5%; animation-delay: 3.5s; }
 
         @keyframes floatToy {
             0%, 100% { transform: translateY(0px) rotate(-3deg); }
-            50% { transform: translateY(-16px) rotate(3deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
         }
 
         /* Шапка */
         .header {
-            background: rgba(12, 12, 16, 0.88);
+            background: rgba(10, 10, 14, 0.9);
             backdrop-filter: blur(18px);
-            padding: 14px 16px;
+            padding: 12px 16px;
             position: sticky;
             top: 0;
             z-index: 20;
             border-bottom: 1px solid var(--border);
         }
 
-        .header-inner {
-            max-width: 640px;
-            margin: 0 auto;
-        }
+        .header-inner { max-width: 640px; margin: 0 auto; }
 
         .brand-row {
             display: flex;
@@ -119,35 +115,50 @@
 
         .brand-title {
             font-family: 'Unbounded', sans-serif;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 800;
             letter-spacing: 0.5px;
             color: #ffffff;
         }
 
-        .brand-title span {
-            color: var(--dymka-red);
+        .brand-title span { color: var(--dymka-red); }
+
+        .live-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: rgba(0, 230, 118, 0.12);
+            color: var(--dymka-emerald);
+            border: 1px solid rgba(0, 230, 118, 0.35);
         }
 
-        .brand-badge {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 9px;
-            border-radius: 6px;
-            background: rgba(255, 42, 75, 0.16);
-            color: var(--dymka-red);
-            border: 1px solid rgba(255, 42, 75, 0.4);
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--dymka-emerald);
+            box-shadow: 0 0 8px var(--dymka-emerald);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
         }
 
         .sub-info {
             font-size: 12px;
             color: #d2d2dc;
             margin-bottom: 10px;
-            font-weight: 500;
         }
 
         .dymka-line {
-            height: 4px;
+            height: 3px;
             width: 100%;
             background: repeating-linear-gradient(
                 90deg,
@@ -158,13 +169,54 @@
             );
             border-radius: 2px;
         }
-        /* Кнопки-фильтры поверх узоров */
+        /* Панель соцсетей (ТГК и ВК) */
+        .social-bar {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            gap: 8px;
+            max-width: 640px;
+            margin: 12px auto 0;
+            padding: 0 14px;
+        }
+
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            color: #fff;
+            backdrop-filter: blur(10px);
+            transition: transform 0.15s;
+        }
+
+        .social-btn:active { transform: scale(0.97); }
+
+        .btn-tg {
+            background: rgba(41, 121, 255, 0.16);
+            border: 1px solid rgba(41, 121, 255, 0.45);
+            color: #7ab0ff;
+        }
+
+        .btn-vk {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #e2e2ec;
+        }
+
+        /* Кнопки-фильтры категорий */
         .controls {
             position: relative;
             z-index: 10;
             display: flex;
             gap: 8px;
-            padding: 14px 14px 4px;
+            padding: 12px 14px 4px;
             overflow-x: auto;
             max-width: 640px;
             margin: 0 auto;
@@ -173,17 +225,16 @@
         .controls::-webkit-scrollbar { display: none; }
 
         .chip {
-            background: rgba(21, 21, 28, 0.85);
+            background: rgba(18, 18, 24, 0.88);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.14);
             color: var(--text-main);
-            padding: 8px 14px;
+            padding: 8px 13px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: 500;
             white-space: nowrap;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
         }
 
         .chip.active {
@@ -193,8 +244,8 @@
         }
 
         .chip-random {
-            background: rgba(255, 184, 0, 0.18);
-            border: 1px solid rgba(255, 184, 0, 0.5);
+            background: rgba(255, 184, 0, 0.16);
+            border: 1px solid rgba(255, 184, 0, 0.45);
             color: var(--dymka-gold);
             font-weight: 600;
         }
@@ -223,14 +274,25 @@
             display: flex;
             flex-direction: column;
             cursor: pointer;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+            animation: cardFade 0.3s ease;
+        }
+
+        @keyframes cardFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card:active {
+            transform: scale(0.98);
+            border-color: var(--dymka-red);
         }
 
         .card-media {
             position: relative;
             width: 100%;
             height: 155px;
-            background: radial-gradient(circle at center, #252534 0%, #14141c 100%);
+            background: radial-gradient(circle at center, #242432 0%, #121218 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -252,6 +314,21 @@
             text-transform: uppercase;
         }
 
+        /* Техническая плашка чипа (Nothing style) */
+        .chip-spec-tag {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(8, 8, 12, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #00e676;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 5px;
+        }
+
         .photo-count {
             position: absolute;
             bottom: 8px;
@@ -270,7 +347,6 @@
         .card-title { font-size: 13px; font-weight: 500; color: #e6e6ee; margin-bottom: 6px; line-height: 1.3; }
         .rating-row { font-size: 11px; color: var(--text-sec); margin-top: auto; display: flex; align-items: center; gap: 4px; }
         .star { color: var(--dymka-gold); }
-
         .review-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
         .review-head { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 12px; font-weight: 600; color: #fff; }
         .review-text { font-size: 13px; color: #d6d6e0; line-height: 1.4; }
@@ -279,7 +355,7 @@
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.85);
+            background: rgba(0, 0, 0, 0.86);
             backdrop-filter: blur(8px);
             z-index: 50;
             display: none;
@@ -288,15 +364,15 @@
         }
 
         .modal-sheet {
-            background: #14141b;
+            background: #121218;
             width: 100%;
             max-width: 640px;
             max-height: 92vh;
             border-radius: 24px 24px 0 0;
             overflow-y: auto;
             position: relative;
-            padding-bottom: 90px;
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-bottom: 92px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
         }
 
         .modal-close {
@@ -305,7 +381,7 @@
             float: right;
             margin-right: 14px;
             z-index: 10;
-            background: rgba(0, 0, 0, 0.7);
+            background: rgba(0, 0, 0, 0.72);
             color: #fff;
             border: 1px solid var(--border);
             width: 34px;
@@ -319,8 +395,8 @@
             display: flex;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
-            height: 280px;
-            background: #0d0d12;
+            height: 270px;
+            background: #0b0b0f;
             scrollbar-width: none;
         }
         .gallery::-webkit-scrollbar { display: none; }
@@ -331,7 +407,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 90px;
+            font-size: 88px;
             position: relative;
         }
 
@@ -350,6 +426,61 @@
         .modal-content { padding: 16px; }
         .modal-title { font-family: 'Unbounded', sans-serif; font-size: 18px; margin: 6px 0 12px; }
 
+        /* Bento-блок "Почему такая цена / Начинка" */
+        .why-price-box {
+            background: linear-gradient(145deg, rgba(41, 121, 255, 0.12), rgba(255, 42, 75, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .why-price-header {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--dymka-gold);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .why-price-text {
+            font-size: 13px;
+            color: #e6e6f0;
+            line-height: 1.45;
+            margin-bottom: 10px;
+        }
+
+        .bento-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .metric-tile {
+            background: rgba(10, 10, 14, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .metric-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--dymka-emerald);
+        }
+
+        .metric-name {
+            font-size: 10px;
+            color: var(--text-sec);
+            margin-top: 2px;
+        }
+
         .trust-box {
             background: rgba(0, 230, 118, 0.08);
             border: 1px solid rgba(0, 230, 118, 0.25);
@@ -357,12 +488,13 @@
             padding: 10px 12px;
             font-size: 12px;
             color: #a5f5cc;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             line-height: 1.4;
         }
 
         .section-label {
-            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
             font-weight: 700;
             color: var(--text-sec);
             text-transform: uppercase;
@@ -378,10 +510,11 @@
             right: 0;
             max-width: 640px;
             margin: 0 auto;
-            background: rgba(20, 20, 27, 0.96);
+            background: rgba(18, 18, 24, 0.96);
             padding: 12px 16px;
             border-top: 1px solid var(--border);
             display: flex;
+            gap: 8px;
         }
 
         .buy-cta {
@@ -400,12 +533,9 @@
 </head>
 <body>
 
-    <!-- Дымковский узор на фоне -->
     <div class="dymka-bg"></div>
 
-    <!-- Анимированные дымковские образы по бокам -->
     <div class="dymka-floats">
-        <!-- Конь -->
         <div class="float-toy toy-1">
             <svg viewBox="0 0 64 64" fill="none">
                 <path d="M18 48V34C18 28 22 24 28 24H38L44 12L50 16L46 28C48 31 48 36 48 48" stroke="#ff2a4b" stroke-width="3" stroke-linecap="round"/>
@@ -416,7 +546,6 @@
             <span>Вятский конь</span>
         </div>
 
-        <!-- Индюк -->
         <div class="float-toy toy-2">
             <svg viewBox="0 0 64 64" fill="none">
                 <path d="M14 38C14 22 24 14 36 14C48 14 54 24 54 38" stroke="#ffb800" stroke-width="3" stroke-linecap="round"/>
@@ -428,7 +557,6 @@
             <span>Дымка</span>
         </div>
 
-        <!-- Петушок -->
         <div class="float-toy toy-3">
             <svg viewBox="0 0 64 64" fill="none">
                 <path d="M24 20C24 14 32 14 32 20C36 16 40 20 36 24" stroke="#ff2a4b" stroke-width="3" stroke-linecap="round"/>
@@ -439,7 +567,6 @@
             <span>Хлынов</span>
         </div>
 
-        <!-- Барашек -->
         <div class="float-toy toy-4">
             <svg viewBox="0 0 64 64" fill="none">
                 <rect x="18" y="24" width="28" height="18" rx="9" stroke="#00e676" stroke-width="3"/>
@@ -452,32 +579,35 @@
         </div>
     </div>
 
-    <!-- Шапка -->
     <div class="header">
         <div class="header-inner">
             <div class="brand-row">
-                <div class="brand-title">ВЯТКА<span>.STORE</span></div>
-                <div class="brand-badge">КИРОВ • 43</div>
+                <div class="brand-title">ВЯТКА<span>.TECH</span></div>
+                <div class="live-badge"><span class="pulse-dot"></span> В НАЛИЧИИ • 43</div>
             </div>
             <div class="sub-info">📍 Встреча: Филармония / Море Парк • Проверка перед оплатой</div>
             <div class="dymka-line"></div>
         </div>
     </div>
 
-    <!-- Кнопки поверх узоров -->
-    <div class="controls">
-        <button class="chip chip-random" onclick="shuffleProducts()">🎲 Случайный порядок</button>
-        <button class="chip active" onclick="filterCategory('all', this)">Все товары</button>
-        <button class="chip" onclick="filterCategory('audio', this)">Наушники</button>
-        <button class="chip" onclick="filterCategory('power', this)">Зарядки и АКБ</button>
+    <div class="social-bar">
+        <a href="#" id="link-tg" target="_blank" class="social-btn btn-tg">✈️ ТГК: Новые привозы</a>
+        <a href="#" id="link-vk" target="_blank" class="social-btn btn-vk">🔵 Паблик ВК</a>
     </div>
 
-    <!-- Сетка товаров -->
+    <div class="controls">
+        <button class="chip chip-random" onclick="shuffleProducts()">🎲 Случайно</button>
+        <button class="chip active" onclick="filterCategory('all', this)">Все</button>
+        <button class="chip" onclick="filterCategory('audio', this)">🎧 Наушники</button>
+        <button class="chip" onclick="filterCategory('watch', this)">⌚ Часы</button>
+        <button class="chip" onclick="filterCategory('power', this)">⚡ Питание</button>
+        <button class="chip" onclick="filterCategory('acc', this)">💳 Аксессуары</button>
+    </div>
+
     <div class="container">
         <div class="catalog" id="catalog"></div>
     </div>
 
-    <!-- Карточка товара (как на WB) -->
     <div class="modal-overlay" id="product-modal" onclick="closeModal()">
         <div class="modal-sheet" onclick="event.stopPropagation()">
             <button class="modal-close" onclick="closeModal()">✕</button>
@@ -488,11 +618,20 @@
                     <span class="price-old" id="modal-old-price" style="font-size: 14px;"></span>
                 </div>
                 <div class="modal-title" id="modal-title"></div>
+
+                <div class="why-price-box">
+                    <div class="why-price-header">⚙️ ПОЧЕМУ ТАКАЯ ЦЕНА И НАЧИНКА</div>
+                    <div class="why-price-text" id="modal-why"></div>
+                    <div class="bento-metrics" id="modal-metrics"></div>
+                </div>
+
                 <div class="trust-box">
                     ✓ Встреча у Филармонии или в Море Парке. Любые проверки перед оплатой: звук, анимация, микрофон, серийник.
                 </div>
-                <div class="section-label">Описание и характеристики</div>
+
+                <div class="section-label">Описание и комплект</div>
                 <div class="modal-desc" id="modal-desc"></div>
+
                 <div class="section-label">Отзывы покупателей</div>
                 <div id="modal-reviews" style="display: flex; flex-direction: column; gap: 8px;"></div>
             </div>
@@ -502,81 +641,160 @@
         </div>
     </div>
     <script>
-        // ВПИШИ СВОЙ НИК В ТЕЛЕГРАМЕ (без @)
-        const SELLER_USERNAME = "MaXiLaRd";
+        // =====================================================================
+        // 1. ТВОИ КОНТАКТЫ И ССЫЛКИ (ВПИШИ СВОИ ССЫЛКИ В КАВЫЧКИ)
+        // =====================================================================
+        const SELLER_USERNAME = "MaXiLaRd"; // Твой ник в ТГ (уже вписан)
+        const TG_CHANNEL_LINK = "https://t.me"; // <-- Вставь ссылку на ТГК с привозами
+        const VK_PUBLIC_LINK  = "https://vk.com"; // <-- Вставь ссылку на паблик ВК
 
-        // БАЗА ТОВАРОВ
+        document.getElementById('link-tg').href = TG_CHANNEL_LINK;
+        document.getElementById('link-vk').href = VK_PUBLIC_LINK;
+
+
+        // =====================================================================
+        // 2. ТВОИ ТОВАРЫ (ЧТОБЫ ДОБАВИТЬ ТОВАР — СКОПИРУЙ БЛОК ОТ { ДО }, )
+        // Категории (category):
+        // "audio" — Наушники | "watch" — Часы | "power" — Питание | "acc" — Аксессуары
+        // =====================================================================
         let products = [
+            // --- НАЧАЛО КАРТОЧКИ ТОВАРА 1 ---
             {
                 id: 1,
                 category: "audio",
                 badge: "Хит Кирова",
+                chipName: "AIROHA 1562AE",
                 name: "AirPods 4 (Люкс 1:1 с шумодавом)",
                 price: 2490,
                 oldPrice: 3500,
                 rating: "4.9",
                 reviewsCount: 4,
+
+                // КУДА ВСТАВЛЯТЬ ФОТО (до 10 штук через запятую в кавычках):
+                // Пример с фото на GitHub: ["pods1.jpg", "pods2.jpg"]
                 photos: ["🎧", "📦", "⚡"],
-                desc: "• Чистый глубокий басс без хрипов (чип Airoha)\n• Оригинальная анимация при открытии кейса\n• Картонная ванночка, все гравировки на кейсе и наушниках\n• Серийный номер пробивается на сайте Apple\n• В комплекте: наушники, кейс, документация",
+
+                // БЛОК "ПОЧЕМУ ТАКАЯ ЦЕНА И НАЧИНКА":
+                whyPrice: "В дешёвых копиях за 900₽ стоит слабый чип Jerry — там хрипит бас и через месяц умирает батарея. Здесь стоит топовый чип Airoha: чистый звук, рабочий шумодав и реальный заряд до 4.5 часов.",
+                metrics: [
+                    { val: "10/10", name: "Звук и басс" },
+                    { val: "9/10",  name: "Микрофон" },
+                    { val: "4.5 ч", name: "Заряд ушей" }
+                ],
+
+                // ОПИСАНИЕ ТОВАРА (\n — перенос строки):
+                desc: "• Оригинальная анимация при открытии кейса\n• Картонная ванночка, плотный шарнир, все гравировки 1:1\n• Серийный номер пробивается на официальном сайте\n• В комплекте: наушники, кейс, документация",
+
                 reviews: [
-                    { author: "Дмитрий", rating: 5, text: "встретились у филармонии все проверил звук реально удивил за эти деньги" },
-                    { author: "Алина", rating: 5, text: "все отлична" },
+                    { author: "Дмитрий", rating: 5, text: "встретились у филармонии все проверил звук реально удивил за эти деньги 🔥" },
+                    { author: "Алина", rating: 5, text: "все отлично 👍" },
                     { author: "Артем К.", rating: 5, text: "анимация срабатывает сразу от оригинала вообще не отличить спасибо" },
-                    { author: "Макс", rating: 4, text: "норм уши за свойцену микрофон тоже адекватный" }
+                    { author: "Макс", rating: 4, text: "норм уши за свой прайс микрофон тоже адекватный" }
                 ]
             },
+            // --- КОНЕЦ КАРТОЧКИ ТОВАРА 1 ---
+
+
+            // --- НАЧАЛО КАРТОЧКИ ТОВАРА 2 ---
             {
                 id: 2,
-                category: "audio",
-                badge: "Классика",
-                name: "AirPods 2 (Топ сборка)",
-                price: 1890,
-                oldPrice: 2600,
+                category: "watch",
+                badge: "AMOLED 120Hz",
+                chipName: "SF32LB551",
+                name: "Watch Ultra 2 (49mm Титан)",
+                price: 3290,
+                oldPrice: 4500,
                 rating: "5.0",
                 reviewsCount: 3,
-                photos: ["🎶", "🔋"],
-                desc: "• Идеальная посадка в ухе, не выпадают при беге\n• Датчик уха (пауза при вынимании)\n• GPS-поиск в Локаторе\n• До 4 часов работы от одного заряда + 3 заряда от кейса",
+
+                // КУДА ВСТАВЛЯТЬ ФОТО:
+                photos: ["⌚", "🔋", "📦"],
+
+                whyPrice: "Не тормозят при перелистывании меню благодаря 2-ядерному процессору. Настоящий сочный AMOLED-экран (чёрный цвет не светится в темноте), металлический корпус с фиксаторами ремешка и винтами.",
+                metrics: [
+                    { val: "AMOLED", name: "Экран 120Гц" },
+                    { val: "3-5 дн", name: "Батарея" },
+                    { val: "IP68",   name: "Влагозащита" }
+                ],
+
+                desc: "• Уведомления из Telegram, ВК, WhatsApp и звонки прямо с часов\n• Рабочее колёсико Digital Crown и боковая кнопка\n• Беспроводная магнитная таблетка-зарядка в комплекте\n• Ремешок в подарок на выбор при встрече",
+
                 reviews: [
-                    { author: "Никита", rating: 5, text: "забрал в море парке все четко работает" },
+                    { author: "Никита", rating: 5, text: "забрал в море парке экран плавный вообще не лагает 👌" },
                     { author: "Елена", rating: 5, text: "все хорошо" },
-                    { author: "Влад", rating: 5, text: "брал брату в подарок заряда хватает надолго рекомендую" }
+                    { author: "Влад", rating: 5, text: "брал себе на каждый день заряда на 4 дня хватает спокойно" }
                 ]
             },
+            // --- КОНЕЦ КАРТОЧКИ ТОВАРА 2 ---
+
+
+            // --- НАЧАЛО КАРТОЧКИ ТОВАРА 3 ---
             {
                 id: 3,
                 category: "power",
-                badge: "Магнит",
-                name: "MagSafe Battery Pack 5000 mAh",
-                price: 1690,
-                oldPrice: 2400,
-                rating: "4.8",
-                reviewsCount: 2,
-                photos: ["🔋", "🧲"],
-                desc: "• Мощные магниты — держится на iPhone как влитой\n• Фирменная анимация заряда на экране блокировки\n• Покрытие Soft-Touch, не царапает корпус телефона\n• Подходит для iPhone 12 / 13 / 14 / 15 / 16",
-                reviews: [
-                    { author: "Егор", rating: 5, text: "магнит крепкий анимация есть удобно без проводов ходить" },
-                    { author: "Саша", rating: 5, text: "отлично " }
-                ]
-            },
-            {
-                id: 4,
-                category: "power",
                 badge: "22.5W Fast",
+                chipName: "PD 20W / QC",
                 name: "PowerBank 20000 mAh с дисплеем",
                 price: 2190,
                 oldPrice: 3100,
                 rating: "5.0",
                 reviewsCount: 3,
-                photos: ["⚡", "🔌"],
-                desc: "• Честная ёмкость — хватает на 4 полных зарядки телефона\n• Быстрая зарядка PD 20W / QC 22.5W\n• Точный цифровой экран с процентами заряда\n• Можно заряжать 3 устройства одновременно",
+
+                // КУДА ВСТАВЛЯТЬ ФОТО:
+                photos: ["⚡", "🔋"],
+
+                whyPrice: "Внутри стоят литий-полимерные банки с честной ёмкостью (хватает на 4 полные зарядки iPhone), а не песок для веса, как в дешёвых банках. Контроллер защищает аккумулятор телефона от перегрева.",
+                metrics: [
+                    { val: "20 000", name: "Реальных mAh" },
+                    { val: "22.5 W", name: "Быстрая зарядка" },
+                    { val: "3 шт",   name: "Порта сразу" }
+                ],
+
+                desc: "• Точный цифровой экран с процентами заряда\n• Поддержка быстрой зарядки iPhone (0–50% за 30 минут) и Android\n• Прочный корпус, не царапается в рюкзаке",
+
                 reviews: [
                     { author: "Илья", rating: 5, text: "тяжеленький значит банки внутри нормальные айфон быстро заряжает" },
                     { author: "Кирилл", rating: 5, text: "все супер" },
-                    { author: "Денис", rating: 5, text: "встретились у филармонии проверили на месте все гуд" }
+                    { author: "Денис", rating: 5, text: "встретились у филармонии проверили на месте все гуд 👍" }
+                ]
+            },
+            // --- КОНЕЦ КАРТОЧКИ ТОВАРА 3 ---
+
+
+            // --- НАЧАЛО КАРТОЧКИ ТОВАРА 4 ---
+            {
+                id: 4,
+                category: "acc",
+                badge: "Магнит N52",
+                chipName: "ANIMATION",
+                name: "Картхолдер MagSafe (Эко-кожа)",
+                price: 890,
+                oldPrice: 1400,
+                rating: "4.9",
+                reviewsCount: 2,
+
+                // КУДА ВСТАВЛЯТЬ ФОТО:
+                photos: ["💳", "🧲"],
+
+                whyPrice: "Усиленные неодимовые магниты N52 — картхолдер не слетает, когда убираешь телефон в узкий карман джинсов. Встроенный NFC-чип запускает фирменную анимацию на экране iPhone при примагничивании.",
+                metrics: [
+                    { val: "N52",   name: "Сила магнита" },
+                    { val: "3 шт",  name: "Карты внутри" },
+                    { val: "Есть",  name: "Анимация iOS" }
+                ],
+
+                desc: "• Плотная износостойкая эко-кожа, ровная строчка по краям\n• Вмещает до 3 банковских карт или пропуск\n• Подходит на все iPhone от 12 до 16 серии (и чехлы с MagSafe)",
+
+                reviews: [
+                    { author: "Егор", rating: 5, text: "магнит крепкий анимация есть удобно без кошелька ходить" },
+                    { author: "Саша", rating: 5, text: "отлично ⚡" }
                 ]
             }
+            // --- КОНЕЦ КАРТОЧКИ ТОВАРА 4 ---
         ];
-
+        // =====================================================================
+        // 3. СИСТЕМНЫЙ КОД МАГАЗИНА (СЮДА МОЖНО НЕ ЗАГЛЯДЫВАТЬ)
+        // =====================================================================
         let currentCategory = 'all';
 
         function isImageFile(str) {
@@ -599,6 +817,7 @@
                     <div class="card-media">
                         ${item.badge ? `<span class="badge-tag">${item.badge}</span>` : ''}
                         ${mediaHtml}
+                        ${item.chipName ? `<span class="chip-spec-tag">${item.chipName}</span>` : ''}
                         <span class="photo-count">📷 ${item.photos.length}</span>
                     </div>
                     <div class="card-body">
@@ -647,17 +866,19 @@
             document.getElementById('modal-price').innerText = `${item.price} ₽`;
             document.getElementById('modal-old-price').innerText = `${item.oldPrice} ₽`;
             document.getElementById('modal-title').innerText = item.name;
+            document.getElementById('modal-why').innerText = item.whyPrice;
             document.getElementById('modal-desc').innerText = item.desc;
+
+            const metricsBox = document.getElementById('modal-metrics');
+            metricsBox.innerHTML = '';
+            (item.metrics || []).forEach(m => {
+                metricsBox.innerHTML += `<div class="metric-tile"><div class="metric-val">${m.val}</div><div class="metric-name">${m.name}</div></div>`;
+            });
 
             const revBox = document.getElementById('modal-reviews');
             revBox.innerHTML = '';
             item.reviews.forEach(r => {
-                revBox.innerHTML += `
-                    <div class="review-card">
-                        <div class="review-head"><span>${r.author}</span><span class="star">${'★'.repeat(r.rating)}</span></div>
-                        <div class="review-text">${r.text}</div>
-                    </div>
-                `;
+                revBox.innerHTML += `<div class="review-card"><div class="review-head"><span>${r.author}</span><span class="star">${'★'.repeat(r.rating)}</span></div><div class="review-text">${r.text}</div></div>`;
             });
 
             document.getElementById('modal-buy-btn').onclick = () => {
