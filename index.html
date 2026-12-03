@@ -34,7 +34,6 @@
             min-height: 100vh;
         }
 
-        /* Дымковский узор + точечная матрица Nothing */
         .dymka-bg {
             position: fixed;
             inset: 0;
@@ -49,8 +48,6 @@
                 radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
             background-size: 96px 96px, 96px 96px, 96px 96px, 96px 96px, 24px 24px;
         }
-
-        /* Парящие дымковские образы */
         .dymka-floats {
             position: fixed;
             inset: 0;
@@ -92,7 +89,7 @@
             0%, 100% { transform: translateY(0px) rotate(-3deg); }
             50% { transform: translateY(-14px) rotate(3deg); }
         }
-        /* Шапка */
+
         .header {
             background: rgba(10, 10, 14, 0.92);
             backdrop-filter: blur(18px);
@@ -169,7 +166,6 @@
             border-radius: 2px;
         }
 
-        /* Баннер основного ТГК магазина */
         .shop-tg-bar {
             position: relative;
             z-index: 10;
@@ -193,8 +189,6 @@
 
         .shop-tg-link span { font-size: 12px; font-weight: 600; color: #8ab8ff; }
         .shop-tg-link b { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #fff; }
-
-        /* Кнопки-фильтры */
         .controls {
             position: relative;
             z-index: 10;
@@ -234,7 +228,6 @@
             font-weight: 600;
         }
 
-        /* Сетка карточек */
         .container {
             position: relative;
             z-index: 10;
@@ -274,7 +267,6 @@
             box-shadow: 0 0 24px rgba(255, 255, 255, 0.2);
         }
 
-        /* Эффект свечения для выделенной карточки (glow: true) */
         .card.glow-card {
             border-color: rgba(255, 42, 75, 0.65);
             box-shadow: 0 0 22px rgba(255, 42, 75, 0.25);
@@ -286,9 +278,9 @@
             to { box-shadow: 0 0 26px rgba(255, 42, 75, 0.45); border-color: rgba(255, 42, 75, 0.9); }
         }
 
-        /* Стиль карточки, если товар разобрали (inStock: false) */
         .card.sold-out { opacity: 0.72; }
         .card.sold-out .card-media img { filter: grayscale(0.85); }
+
         .card-media {
             position: relative;
             width: 100%;
@@ -302,7 +294,6 @@
 
         .card-media img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* Минималистичная заглушка Nothing-style (пока не залито реальное фото) */
         .no-photo-stub {
             display: flex;
             flex-direction: column;
@@ -372,7 +363,6 @@
         .review-head { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 12px; font-weight: 600; color: #fff; }
         .review-text { font-size: 13px; color: #d6d6e0; line-height: 1.4; }
 
-        /* Аккуратный подвал с блогом разработчика/проектов */
         .dev-footer {
             position: relative;
             z-index: 10;
@@ -383,11 +373,7 @@
             border-top: 1px solid var(--border);
         }
 
-        .dev-footer p {
-            font-size: 11px;
-            color: var(--text-sec);
-            margin: 0 0 8px;
-        }
+        .dev-footer p { font-size: 11px; color: var(--text-sec); margin: 0 0 8px; }
 
         .nexus-link {
             display: inline-flex;
@@ -403,7 +389,6 @@
             border-radius: 20px;
         }
 
-        /* Модальное окно товара */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -483,8 +468,6 @@
 
         .modal-content { padding: 16px; }
         .modal-title { font-family: 'Unbounded', sans-serif; font-size: 18px; margin: 6px 0 12px; }
-
-        /* Bento-блок "Почему такая цена / Начинка" */
         .why-price-box {
             background: linear-gradient(145deg, rgba(41, 121, 255, 0.12), rgba(255, 42, 75, 0.08));
             border: 1px solid rgba(255, 255, 255, 0.14);
@@ -536,7 +519,6 @@
             margin-top: 2px;
         }
 
-        /* Блок допродажи (Upsell) */
         .upsell-box {
             background: rgba(255, 184, 0, 0.08);
             border: 1px dashed rgba(255, 184, 0, 0.45);
@@ -562,6 +544,7 @@
             white-space: nowrap;
             cursor: pointer;
         }
+
         .trust-box {
             background: rgba(0, 230, 118, 0.08);
             border: 1px solid rgba(0, 230, 118, 0.25);
@@ -623,7 +606,6 @@
             cursor: pointer;
         }
 
-        /* Плавающая плашка корзины внизу экрана */
         .floating-cart {
             position: fixed;
             bottom: 14px;
@@ -647,7 +629,6 @@
         .floating-cart b { font-family: 'Unbounded', sans-serif; font-size: 13px; }
         .floating-cart span { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
 
-        /* Окно оформления заказа и выбора точки встречи */
         .cart-item-row {
             display: flex;
             justify-content: space-between;
@@ -709,7 +690,100 @@
         }
     </style>
 </head>
-    <!-- Карточка товара (детальный просмотр) -->
+<body>
+
+    <div class="dymka-bg"></div>
+
+    <div class="dymka-floats">
+        <div class="float-toy toy-1">
+            <svg viewBox="0 0 64 64" fill="none">
+                <path d="M18 48V34C18 28 22 24 28 24H38L44 12L50 16L46 28C48 31 48 36 48 48" stroke="#ff2a4b" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="28" cy="34" r="4" stroke="#ffb800" stroke-width="2.5"/>
+                <circle cx="39" cy="34" r="3" fill="#2979ff"/>
+                <path d="M14 48H22M44 48H52" stroke="#00e676" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span>VYATKA</span>
+        </div>
+
+        <div class="float-toy toy-2">
+            <svg viewBox="0 0 64 64" fill="none">
+                <path d="M14 38C14 22 24 14 36 14C48 14 54 24 54 38" stroke="#ffb800" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="34" cy="24" r="4" stroke="#ff2a4b" stroke-width="2.5"/>
+                <circle cx="24" cy="30" r="3" fill="#00e676"/>
+                <circle cx="44" cy="30" r="3" fill="#2979ff"/>
+                <path d="M26 48L32 34L38 48H26Z" stroke="#ff2a4b" stroke-width="2.5"/>
+            </svg>
+            <span>DYMKA</span>
+        </div>
+
+        <div class="float-toy toy-3">
+            <svg viewBox="0 0 64 64" fill="none">
+                <path d="M24 20C24 14 32 14 32 20C36 16 40 20 36 24" stroke="#ff2a4b" stroke-width="3" stroke-linecap="round"/>
+                <path d="M22 26C22 38 30 44 42 40C46 34 44 26 36 26H22Z" stroke="#2979ff" stroke-width="3"/>
+                <circle cx="32" cy="33" r="4" fill="#ffb800"/>
+                <path d="M30 42V50M36 42V50" stroke="#00e676" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span>KHLYNOV</span>
+        </div>
+
+        <div class="float-toy toy-4">
+            <svg viewBox="0 0 64 64" fill="none">
+                <rect x="18" y="24" width="28" height="18" rx="9" stroke="#00e676" stroke-width="3"/>
+                <circle cx="44" cy="24" r="6" stroke="#ffb800" stroke-width="2.5"/>
+                <circle cx="27" cy="33" r="3.5" fill="#ff2a4b"/>
+                <circle cx="36" cy="33" r="3.5" fill="#2979ff"/>
+                <path d="M23 42V50M41 42V50" stroke="#ffb800" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span>KIROV 43</span>
+        </div>
+    </div>
+
+    <div class="header">
+        <div class="header-inner">
+            <div class="brand-row">
+                <div class="brand-title">ВЯТКА<span>.TECH</span></div>
+                <div class="live-badge"><span class="pulse-dot"></span> В НАЛИЧИИ • 43</div>
+            </div>
+            <div class="sub-info">Встреча: Филармония / Море Парк • Проверка перед оплатой</div>
+            <div class="dymka-line"></div>
+        </div>
+    </div>
+
+    <div class="shop-tg-bar">
+        <a href="https://t.me" target="_blank" class="shop-tg-link">
+            <span>Канал магазина: новые привозы и обзоры</span>
+            <b>@Maxi_shop_lard -></b>
+        </a>
+    </div>
+
+    <div class="controls">
+        <button class="chip chip-random" onclick="shuffleProducts()">Случайно</button>
+        <button class="chip active" onclick="filterCategory('all', this)">Все</button>
+        <button class="chip" onclick="filterCategory('audio', this)">Наушники</button>
+        <button class="chip" onclick="filterCategory('watch', this)">Часы</button>
+        <button class="chip" onclick="filterCategory('power', this)">Питание</button>
+        <button class="chip" onclick="filterCategory('acc', this)">Аксессуары</button>
+        <button class="chip" onclick="filterCategory('clothes', this)">Одежда</button>
+    </div>
+
+    <div class="container">
+        <div class="catalog" id="catalog"></div>
+    </div>
+
+    <div class="dev-footer">
+        <p>Следить за новыми проектами и разработками автора:</p>
+        <a href="https://t.me" target="_blank" class="nexus-link">
+            @MaXiLaRd_Nexus • Блог и проекты
+        </a>
+    </div>
+
+    <div class="floating-cart" id="floating-cart" onclick="openCheckout()">
+        <div>
+            <b id="cart-count-text">Корзина: 0 шт.</b>
+            <div style="font-size: 11px; opacity: 0.9;">Нажмите для выбора места встречи</div>
+        </div>
+        <span id="cart-total-text">0 ₽ -></span>
+    </div>
     <div class="modal-overlay" id="product-modal" onclick="closeModal('product-modal')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
             <button class="modal-close" onclick="closeModal('product-modal')">✕</button>
@@ -721,13 +795,11 @@
                 </div>
                 <div class="modal-title" id="modal-title"></div>
 
-                <!-- Блок допродажи (показывается, если у товара настроен upsell) -->
                 <div class="upsell-box" id="modal-upsell" style="display: none;">
                     <div class="upsell-info" id="upsell-text"></div>
                     <button class="upsell-btn" id="upsell-add-btn">+ ДОБАВИТЬ</button>
                 </div>
 
-                <!-- Bento-блок "Почему такая цена и начинка" -->
                 <div class="why-price-box">
                     <div class="why-price-header">ПОЧЕМУ ТАКАЯ ЦЕНА И НАЧИНКА</div>
                     <div class="why-price-text" id="modal-why"></div>
@@ -751,7 +823,6 @@
         </div>
     </div>
 
-    <!-- Окно оформления заказа и выбора точки встречи -->
     <div class="modal-overlay" id="checkout-modal" onclick="closeModal('checkout-modal')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
             <button class="modal-close" onclick="closeModal('checkout-modal')">✕</button>
@@ -776,28 +847,29 @@
             </div>
         </div>
     </div>
-
     <script>
         // =====================================================================
-        // 1. ТВОЙ НИК В ТЕЛЕГРАМЕ (ЗАКАЗЫ БУДУТ ПРИХОДИТЬ СЮДА)
+        // 1. ТВОИ КОНТАКТЫ И ССЫЛКИ (ВСЕ УЖЕ ВПИСАНО)
         // =====================================================================
         const SELLER_USERNAME = "MaXiLaRd";
+        const SHOP_TG_URL = "https://t.me" + "/Maxi_shop_lard";
+        const NEXUS_TG_URL = "https://t.me" + "/MaXiLaRd_Nexus";
+
+        document.querySelector('.shop-tg-link').href = SHOP_TG_URL;
+        document.querySelector('.nexus-link').href = NEXUS_TG_URL;
 
         // =====================================================================
         // 2. БАЗА ТОВАРОВ
         // ПОДСКАЗКА ПО КАТЕГОРИЯМ (поле category):
-        // "audio"   — Наушники
-        // "watch"   — Часы
-        // "power"   — Питание
-        // "acc"     — Аксессуары
-        // "clothes" — Одежда
+        // "audio" — Наушники | "watch" — Часы | "power" — Питание
+        // "acc" — Аксессуары | "clothes" — Одежда
         // =====================================================================
         let products = [
             // ================= НАЧАЛО ТОВАРА 1 =================
             {
                 id: 1,
                 category: "audio",
-                inStock: true,          // true = В наличии | false = Разобрали (будет кнопка брони)
+                inStock: true,          // true = В наличии | false = Разобрали (кнопка брони)
                 glow: true,             // true = Неоновая подсветка карточки | false = обычная
                 badge: "Хит Кирова",    // Плашка сверху слева (можно оставить "")
                 chipName: "AIROHA 1562AE", // Плашка с чипом внизу фото
@@ -809,18 +881,16 @@
 
                 // КУДА ВСТАВЛЯТЬ ФОТО (до 10 штук через запятую в кавычках):
                 // Загрузи фото на GitHub и впиши названия: ["pods1.jpg", "pods2.jpg"]
-                // Пока стоит [] — показывается стильная техническая заглушка
                 photos: [],
 
-                // УМНАЯ ДОПРОДАЖА (ненавязчиво предлагает доп. товар внутри карточки):
-                // Если не нужна — напиши: upsell: null,
+                // УМНАЯ ДОПРОДАЖА (если не нужна — напиши: upsell: null,):
                 upsell: {
                     text: "Защитный силиконовый чехол на кейс (чёрный / прозрачный)",
                     name: "Силиконовый чехол для AirPods 4",
                     price: 290
                 },
 
-                // ОБЪЯСНЕНИЕ ЦЕНЫ И НАЧИНКИ:
+                // БЛОК "ПОЧЕМУ ТАКАЯ ЦЕНА И НАЧИНКА":
                 whyPrice: "В дешёвых копиях за 900₽ стоит слабый чип Jerry — там хрипит бас и через месяц умирает батарея. Здесь стоит топовый чип Airoha: чистый звук, рабочий шумодав и реальный заряд до 4.5 часов.",
                 metrics: [
                     { val: "10/10", name: "Звук и басс" },
@@ -828,10 +898,10 @@
                     { val: "4.5 ч", name: "Заряд ушей" }
                 ],
 
-                // ОПИСАНИЕ (\n — перенос на новую строку):
+                // ОПИСАНИЕ (\n — перенос строки):
                 desc: "• Оригинальная анимация при открытии кейса\n• Картонная ванночка, плотный шарнир, все гравировки 1:1\n• Серийный номер пробивается на официальном сайте\n• В комплекте: наушники, кейс, документация",
 
-                // ОТЗЫВЫ (без лишних смайлов, живой стиль):
+                // ОТЗЫВЫ:
                 reviews: [
                     { author: "Дмитрий", rating: 5, text: "встретились у филармонии все проверил звук реально удивил за эти деньги" },
                     { author: "Алина", rating: 5, text: "все отлично" },
@@ -855,9 +925,10 @@
                 rating: "5.0",
                 reviewsCount: 3,
 
-                // КУДА ВСТАВЛЯТЬ ФОТО:
+                // КУДА ВСТАВЛЯТЬ ФОТО (до 10 штук в кавычках через запятую):
                 photos: [],
 
+                // УМНАЯ ДОПРОДАЖА:
                 upsell: {
                     text: "Дополнительный нейлоновый ремешок Alpine Loop",
                     name: "Ремешок Alpine Loop 49mm",
@@ -898,7 +969,8 @@
                 // КУДА ВСТАВЛЯТЬ ФОТО:
                 photos: [],
 
-                upsell: null, // Допродажа отключена
+                // Допродажа отключена (null):
+                upsell: null,
 
                 whyPrice: "Внутри стоят литий-полимерные банки с честной ёмкостью (хватает на 4 полные зарядки iPhone), а не песок для веса, как в дешёвых банках. Контроллер защищает аккумулятор телефона от перегрева.",
                 metrics: [
@@ -985,7 +1057,7 @@
                 ]
             }
             // ================= КОНЕЦ ТОВАРА 5 =================
-            // (ЧТОБЫ ДОБАВИТЬ ТОВАР 6: ПОСТАВЬ ЗАПЯТУЮ ПОСЛЕ } ВЫШЕ И ВСТАВЬ НОВЫЙ БЛОК)
+            // (ЧТОБЫ ДОБАВИТЬ ТОВАР 6: ПОСТАВЬ ЗАПЯТУЮ ПОСЛЕ } ВЫШЕ И ВСТАВЬ СЮДА НОВЫЙ БЛОК)
         ];
         // =====================================================================
         // 3. СИСТЕМНЫЙ КОД ВИТРИНЫ (ЗДЕСЬ НИЧЕГО МЕНЯТЬ НЕ НУЖНО)
@@ -994,7 +1066,6 @@
         let cart = [];
         let selectedSpot = 'У Филармонии';
 
-        // Векторная заглушка в стиле Nothing (если фото ещё не загружено)
         const NO_PHOTO_SVG = `
             <div class="no-photo-stub">
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1090,7 +1161,6 @@
             document.getElementById('modal-why').innerText = item.whyPrice;
             document.getElementById('modal-desc').innerText = item.desc;
 
-            // Умная допродажа
             const upsellBox = document.getElementById('modal-upsell');
             if (item.upsell && item.inStock) {
                 upsellBox.style.display = 'flex';
@@ -1105,21 +1175,18 @@
                 upsellBox.style.display = 'none';
             }
 
-            // Bento-метрики
             const metricsBox = document.getElementById('modal-metrics');
             metricsBox.innerHTML = '';
             (item.metrics || []).forEach(m => {
                 metricsBox.innerHTML += `<div class="metric-tile"><div class="metric-val">${m.val}</div><div class="metric-name">${m.name}</div></div>`;
             });
 
-            // Отзывы
             const revBox = document.getElementById('modal-reviews');
             revBox.innerHTML = '';
             item.reviews.forEach(r => {
                 revBox.innerHTML += `<div class="review-card"><div class="review-head"><span>${r.author}</span><span class="star">${'★'.repeat(r.rating)}</span></div><div class="review-text">${r.text}</div></div>`;
             });
 
-            // Кнопки действия внизу модалки
             const addBtn = document.getElementById('modal-add-cart-btn');
             const buyBtn = document.getElementById('modal-buy-btn');
 
@@ -1223,9 +1290,9 @@
             const noteLine = note ? `\nПожелание: ${note}` : '';
 
             const message = `Привет! Новый заказ с витрины ВЯТКА.TECH:\n\n${itemsList}\n\nИтого: ${total} ₽\nМесто встречи: ${selectedSpot}${noteLine}`;
-            const url = `https://t.me{SELLER_USERNAME}?text=${encodeURIComponent(message)}`;
+            const tgUrl = "https://t.me" + "/" + SELLER_USERNAME + "?text=" + encodeURIComponent(message);
 
-            window.open(url, '_blank');
+            window.open(tgUrl, '_blank');
         }
 
         renderCatalog();
