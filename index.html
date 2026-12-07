@@ -3,1496 +3,1316 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ВЯТКА.TECH 43 — Оригинальное качество в Кирове</title>
-    <link rel="preconnect" href="https://googleapis.com">
+    <title>MAXI.STORE 43 — Отборные товары в Кирове</title>
+        <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #08080a;
-            --bg-card: rgba(18, 18, 24, 0.94);
-            --bg-elevated: #1c1c25;
-            --text-main: #ffffff;
-            --text-sec: #8e8e9e;
-            --dymka-red: #ff2a4b;
-            --dymka-blue: #2979ff;
-            --dymka-gold: #ffb800;
-            --dymka-emerald: #00e676;
+            --bg-main: #08080a; --bg-card: rgba(18, 18, 24, 0.94); --bg-elevated: #1c1c25;
+            --text-main: #ffffff; --text-sec: #8e8e9e; --accent-red: #ff2a4b;
+            --accent-blue: #2979ff; --accent-gold: #ffb800; --accent-green: #00e676;
             --border: rgba(255, 255, 255, 0.1);
         }
-
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
         body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            margin: 0;
-            padding: 0 0 90px 0;
-            overflow-x: hidden;
-            position: relative;
-            min-height: 100vh;
+            font-family: 'Inter', -apple-system, sans-serif; background-color: var(--bg-main);
+            color: var(--text-main); margin: 0; padding: 0 0 95px 0; overflow-x: hidden;
+            position: relative; min-height: 100vh;
         }
-
-        .dymka-bg {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            opacity: 0.2;
+        /* Фон в стиле индустриального минимализма + дымковские акценты */
+        .bg-grid {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.18;
             background-image:
-                radial-gradient(circle at 24px 24px, var(--dymka-red) 3.5px, transparent 4.5px),
-                radial-gradient(circle at 24px 24px, transparent 9px, var(--dymka-gold) 10px, transparent 11px),
-                radial-gradient(circle at 72px 72px, var(--dymka-blue) 4.5px, transparent 5.5px),
-                radial-gradient(circle at 72px 72px, transparent 11px, var(--dymka-emerald) 12px, transparent 13px),
-                radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
-            background-size: 96px 96px, 96px 96px, 96px 96px, 96px 96px, 24px 24px;
+                radial-gradient(circle at 24px 24px, var(--accent-red) 3px, transparent 4px),
+                radial-gradient(circle at 72px 72px, var(--accent-blue) 4px, transparent 5px),
+                radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+            background-size: 96px 96px, 96px 96px, 24px 24px;
         }
-        .dymka-floats {
-            position: fixed;
-            inset: 0;
-            z-index: 1;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .float-toy {
-            position: absolute;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            opacity: 0.3;
-            animation: floatToy 7s ease-in-out infinite;
-        }
-
-        .float-toy svg {
-            width: 50px;
-            height: 50px;
-            filter: drop-shadow(0 0 12px rgba(255, 42, 75, 0.4));
-        }
-
-        .float-toy span {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 8px;
-            letter-spacing: 1.5px;
-            color: var(--dymka-gold);
-            margin-top: 4px;
-            text-transform: uppercase;
-        }
-
-        .toy-1 { top: 18%; left: 3%; animation-delay: 0s; }
-        .toy-2 { top: 58%; left: 4%; animation-delay: 2s; }
-        .toy-3 { top: 24%; right: 3%; animation-delay: 1s; }
-        .toy-4 { top: 64%; right: 4%; animation-delay: 3.5s; }
-
-        @keyframes floatToy {
-            0%, 100% { transform: translateY(0px) rotate(-3deg); }
-            50% { transform: translateY(-14px) rotate(3deg); }
-        }
-
         .header {
-            background: rgba(10, 10, 14, 0.92);
-            backdrop-filter: blur(18px);
-            padding: 12px 16px;
-            position: sticky;
-            top: 0;
-            z-index: 20;
+            background: rgba(10, 10, 14, 0.94); backdrop-filter: blur(20px);
+            padding: 12px 16px; position: sticky; top: 0; z-index: 30;
             border-bottom: 1px solid var(--border);
         }
-
         .header-inner { max-width: 640px; margin: 0 auto; }
-
-        .brand-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 6px;
+        .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .brand-title { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -0.5px; }
+        .brand-title span { color: var(--accent-red); }
+        
+        .header-actions { display: flex; align-items: center; gap: 6px; }
+        .streak-pill {
+            font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+            padding: 4px 8px; border-radius: 6px; background: rgba(255, 184, 0, 0.14);
+            color: var(--accent-gold); border: 1px solid rgba(255, 184, 0, 0.35); cursor: pointer;
+        }
+        .concierge-pill {
+            font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+            padding: 4px 8px; border-radius: 6px; background: rgba(41, 121, 255, 0.14);
+            color: #7ab0ff; border: 1px solid rgba(41, 121, 255, 0.35); cursor: pointer;
         }
 
-        .brand-title {
-            font-family: 'Unbounded', sans-serif;
-            font-size: 17px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            color: #ffffff;
+        /* Манифест бренда */
+        .manifesto {
+            font-size: 11px; line-height: 1.4; color: #b8b8c8;
+            background: rgba(255, 255, 255, 0.04); padding: 8px 10px;
+            border-radius: 8px; border-left: 2px solid var(--accent-red); margin-bottom: 8px;
         }
-
-        .brand-title span { color: var(--dymka-red); }
-
-        .live-badge {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            font-weight: 700;
-            padding: 4px 8px;
-            border-radius: 6px;
-            background: rgba(0, 230, 118, 0.12);
-            color: var(--dymka-emerald);
-            border: 1px solid rgba(0, 230, 118, 0.35);
-        }
-
-        .pulse-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--dymka-emerald);
-            box-shadow: 0 0 8px var(--dymka-emerald);
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.8); }
-        }
-
-        .sub-info {
-            font-size: 12px;
-            color: #d2d2dc;
-            margin-bottom: 10px;
-        }
+        .manifesto b { color: #fff; font-weight: 600; }
 
         .dymka-line {
-            height: 3px;
-            width: 100%;
-            background: repeating-linear-gradient(
-                90deg,
-                var(--dymka-red) 0px, var(--dymka-red) 14px,
-                var(--dymka-gold) 14px, var(--dymka-gold) 28px,
-                var(--dymka-blue) 28px, var(--dymka-blue) 42px,
-                var(--dymka-emerald) 42px, var(--dymka-emerald) 56px
-            );
-            border-radius: 2px;
+            height: 2px; width: 100%;
+            background: repeating-linear-gradient(90deg, var(--accent-red) 0 12px, var(--accent-gold) 12px 24px, var(--accent-blue) 24px 36px, var(--accent-green) 36px 48px);
         }
 
-        .shop-tg-bar {
-            position: relative;
-            z-index: 10;
-            max-width: 640px;
-            margin: 12px auto 0;
-            padding: 0 14px;
+        /* Плашка ТГ-канала */
+        .tg-banner { position: relative; z-index: 10; max-width: 640px; margin: 10px auto 0; padding: 0 14px; }
+        .tg-link {
+            display: flex; align-items: center; justify-content: space-between;
+            background: linear-gradient(90deg, rgba(41, 121, 255, 0.16), rgba(18, 18, 24, 0.9));
+            border: 1px solid rgba(41, 121, 255, 0.4); border-radius: 10px;
+            padding: 8px 12px; text-decoration: none; color: #fff; font-size: 11px;
         }
+        .tg-link span { color: #8ab8ff; font-weight: 600; }
+        .tg-link b { font-family: 'JetBrains Mono', monospace; color: #fff; }
 
-        .shop-tg-link {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: linear-gradient(90deg, rgba(41, 121, 255, 0.18), rgba(18, 18, 24, 0.92));
-            border: 1px solid rgba(41, 121, 255, 0.45);
-            border-radius: 12px;
-            padding: 10px 14px;
-            text-decoration: none;
-            color: #fff;
-            backdrop-filter: blur(10px);
+        /* Двухуровневая навигация */
+        .nav-primary {
+            position: relative; z-index: 10; display: flex; gap: 6px; padding: 12px 14px 4px;
+            max-width: 640px; margin: 0 auto; overflow-x: auto; scrollbar-width: none;
         }
-
-        .shop-tg-link span { font-size: 12px; font-weight: 600; color: #8ab8ff; }
-        .shop-tg-link b { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #fff; }
-        .controls {
-            position: relative;
-            z-index: 10;
-            display: flex;
-            gap: 8px;
-            padding: 12px 14px 4px;
-            overflow-x: auto;
-            max-width: 640px;
-            margin: 0 auto;
-            scrollbar-width: none;
+        .nav-primary::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            background: var(--bg-card); border: 1px solid var(--border); color: var(--text-sec);
+            padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 600;
+            white-space: nowrap; cursor: pointer; transition: 0.2s;
         }
-        .controls::-webkit-scrollbar { display: none; }
+        .tab-btn.active { background: #fff; color: #000; border-color: #fff; }
+        .tab-btn.flash-tab { border-color: rgba(255, 42, 75, 0.5); color: var(--accent-red); }
+        .tab-btn.flash-tab.active { background: var(--accent-red); color: #fff; }
 
-        .chip {
-            background: rgba(18, 18, 24, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: var(--text-main);
-            padding: 8px 13px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 500;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: 0.2s;
+        .nav-secondary {
+            position: relative; z-index: 10; display: none; gap: 6px; padding: 6px 14px 2px;
+            max-width: 640px; margin: 0 auto; overflow-x: auto; scrollbar-width: none;
         }
-
-        .chip.active {
-            background: var(--dymka-blue);
-            border-color: var(--dymka-blue);
-            font-weight: 600;
+        .nav-secondary.visible { display: flex; }
+        .sub-chip {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+            color: #d0d0dc; padding: 5px 11px; border-radius: 16px; font-size: 11px;
+            white-space: nowrap; cursor: pointer;
         }
+        .sub-chip.active { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
 
-        .chip-random {
-            background: rgba(255, 184, 0, 0.15);
-            border: 1px solid rgba(255, 184, 0, 0.45);
-            color: var(--dymka-gold);
-            font-weight: 600;
+        /* Таймер товара дня */
+        .flash-banner {
+            display: none; max-width: 612px; margin: 8px auto 0; padding: 8px 12px;
+            background: rgba(255, 42, 75, 0.12); border: 1px solid rgba(255, 42, 75, 0.4);
+            border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+            color: #ff8095; justify-content: space-between; align-items: center;
         }
+        .flash-banner.visible { display: flex; }
 
-        .container {
-            position: relative;
-            z-index: 10;
-            max-width: 640px;
-            margin: 0 auto;
-            padding: 10px 14px;
-        }
-
-        .catalog {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
+        /* Каталог */
+        .container { position: relative; z-index: 10; max-width: 640px; margin: 0 auto; padding: 10px 14px; }
+        .catalog { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .card {
-            background: var(--bg-card);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            cursor: pointer;
-            position: relative;
-            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s, border-color 0.25s;
-            animation: cardReveal 0.35s ease backwards;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+            overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s; animation: fadeIn 0.3s ease;
         }
-
-        @keyframes cardReveal {
-            from { opacity: 0; transform: translateY(12px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .card:active {
-            transform: scale(0.96);
-            border-color: #ffffff;
-            box-shadow: 0 0 24px rgba(255, 255, 255, 0.2);
-        }
-
-        .card.glow-card {
-            border-color: rgba(255, 42, 75, 0.65);
-            box-shadow: 0 0 22px rgba(255, 42, 75, 0.25);
-            animation: cardReveal 0.35s ease backwards, neonPulse 3s infinite alternate;
-        }
-
-        @keyframes neonPulse {
-            from { box-shadow: 0 0 14px rgba(255, 42, 75, 0.2); border-color: rgba(255, 42, 75, 0.5); }
-            to { box-shadow: 0 0 26px rgba(255, 42, 75, 0.45); border-color: rgba(255, 42, 75, 0.9); }
-        }
-
-        .card.sold-out { opacity: 0.72; }
-        .card.sold-out .card-media img { filter: grayscale(0.85); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .card:active { transform: scale(0.97); }
+        .card.glow-card { border-color: rgba(255, 42, 75, 0.65); box-shadow: 0 0 20px rgba(255, 42, 75, 0.22); }
+        .card.sold-out { opacity: 0.7; }
 
         .card-media {
-            position: relative;
-            width: 100%;
-            height: 155px;
-            background: radial-gradient(circle at center, #20202c 0%, #101016 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
+            position: relative; width: 100%; height: 155px; background: #101016;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
         }
-
         .card-media img { width: 100%; height: 100%; object-fit: cover; }
+        .no-photo { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-sec); text-align: center; }
 
-        .no-photo-stub {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            color: var(--text-sec);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 1px;
+        .badge {
+            position: absolute; top: 8px; left: 8px; background: var(--accent-red); color: #fff;
+            font-size: 9px; font-weight: 700; padding: 3px 6px; border-radius: 5px; text-transform: uppercase;
         }
+        .badge.auction { background: var(--accent-gold); color: #000; }
+        .badge.sold { background: #2c2c38; color: var(--accent-gold); border: 1px solid rgba(255, 184, 0, 0.4); }
 
-        .badge-tag {
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            background: var(--dymka-red);
-            color: #fff;
-            font-size: 10px;
-            font-weight: 700;
-            padding: 3px 7px;
-            border-radius: 6px;
-            text-transform: uppercase;
-            z-index: 2;
+        .chip-tag {
+            position: absolute; bottom: 8px; left: 8px; background: rgba(8, 8, 12, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.18); color: var(--accent-green);
+            font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; padding: 2px 5px; border-radius: 4px;
         }
-
-        .badge-sold {
-            background: #2c2c38;
-            color: var(--dymka-gold);
-            border: 1px solid rgba(255, 184, 0, 0.4);
-        }
-
-        .chip-spec-tag {
-            position: absolute;
-            bottom: 8px;
-            left: 8px;
-            background: rgba(8, 8, 12, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: var(--dymka-emerald);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 9px;
-            font-weight: 700;
-            padding: 2px 6px;
-            border-radius: 5px;
-        }
-
-        .photo-count {
-            position: absolute;
-            bottom: 8px;
-            right: 8px;
-            background: rgba(0, 0, 0, 0.75);
-            color: #fff;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 9px;
-            padding: 2px 6px;
-            border-radius: 5px;
-        }
-
         .card-body { padding: 10px; display: flex; flex-direction: column; flex: 1; }
-        .price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
-        .price-new { font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 600; color: #fff; }
+        .price-row { display: flex; align-items: baseline; gap: 5px; margin-bottom: 3px; }
+        .price-now { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 700; }
         .price-old { font-size: 11px; color: var(--text-sec); text-decoration: line-through; }
-        .card-title { font-size: 13px; font-weight: 500; color: #e6e6ee; margin-bottom: 6px; line-height: 1.3; }
-        .rating-row { font-size: 11px; color: var(--text-sec); margin-top: auto; display: flex; align-items: center; gap: 4px; }
-        .star { color: var(--dymka-gold); }
-
-        .review-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-        .review-head { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 12px; font-weight: 600; color: #fff; }
-        .review-text { font-size: 13px; color: #d6d6e0; line-height: 1.4; }
-
-        .dev-footer {
-            position: relative;
-            z-index: 10;
-            max-width: 640px;
-            margin: 24px auto 0;
-            padding: 16px;
-            text-align: center;
-            border-top: 1px solid var(--border);
-        }
-
-        .dev-footer p { font-size: 11px; color: var(--text-sec); margin: 0 0 8px; }
-
-        .nexus-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            color: #c4c4d4;
-            text-decoration: none;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border);
-            padding: 7px 14px;
-            border-radius: 20px;
-        }
-
+        .saving-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--accent-green); margin-bottom: 5px; }
+        .card-title { font-size: 12px; color: #e6e6ee; margin-bottom: 6px; line-height: 1.3; font-weight: 500; }
+        .card-meta { font-size: 10px; color: var(--text-sec); margin-top: auto; display: flex; justify-content: space-between; }
+        .star { color: var(--accent-gold); }
+        /* Модальные окна */
         .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.86);
-            backdrop-filter: blur(8px);
-            z-index: 50;
-            display: none;
-            justify-content: center;
-            align-items: flex-end;
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(8px);
+            z-index: 60; display: none; justify-content: center; align-items: flex-end;
         }
-
         .modal-sheet {
-            background: #121218;
-            width: 100%;
-            max-width: 640px;
-            max-height: 92vh;
-            border-radius: 24px 24px 0 0;
-            overflow-y: auto;
-            position: relative;
-            padding-bottom: 92px;
-            border-top: 1px solid rgba(255, 255, 255, 0.16);
-            animation: sheetUp 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: #121218; width: 100%; max-width: 640px; max-height: 92vh;
+            border-radius: 22px 22px 0 0; overflow-y: auto; position: relative; padding-bottom: 95px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16); animation: slideUp 0.25s ease;
         }
-
-        @keyframes sheetUp {
-            from { transform: translateY(100%); }
-            to { transform: translateY(0); }
-        }
-
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
         .modal-close {
-            position: sticky;
-            top: 12px;
-            float: right;
-            margin-right: 14px;
-            z-index: 10;
-            background: rgba(0, 0, 0, 0.72);
-            color: #fff;
-            border: 1px solid var(--border);
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            font-size: 16px;
-            cursor: pointer;
+            position: sticky; top: 12px; float: right; margin-right: 14px; z-index: 10;
+            background: rgba(0, 0, 0, 0.75); color: #fff; border: 1px solid var(--border);
+            width: 32px; height: 32px; border-radius: 50%; font-size: 15px; cursor: pointer;
         }
-
-        .gallery {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            height: 270px;
-            background: #0b0b0f;
-            scrollbar-width: none;
-        }
+        .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; height: 260px; background: #0b0b0f; scrollbar-width: none; }
         .gallery::-webkit-scrollbar { display: none; }
-
-        .gallery-slide {
-            flex: 0 0 100%;
-            scroll-snap-align: start;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
+        .gallery-slide { flex: 0 0 100%; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; position: relative; }
         .gallery-slide img { width: 100%; height: 100%; object-fit: contain; }
-
-        .slide-counter {
-            position: absolute;
-            bottom: 12px;
-            left: 14px;
-            background: rgba(0, 0, 0, 0.75);
-            font-family: 'JetBrains Mono', monospace;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 10px;
-        }
+        .slide-counter { position: absolute; bottom: 10px; left: 12px; background: rgba(0,0,0,0.75); font-family: 'JetBrains Mono', monospace; padding: 3px 8px; border-radius: 10px; font-size: 10px; }
 
         .modal-content { padding: 16px; }
-        .modal-title { font-family: 'Unbounded', sans-serif; font-size: 18px; margin: 6px 0 12px; }
-        .why-price-box {
-            background: linear-gradient(145deg, rgba(41, 121, 255, 0.12), rgba(255, 42, 75, 0.08));
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 14px;
-            padding: 12px;
-            margin-bottom: 14px;
+        .modal-title { font-family: 'Unbounded', sans-serif; font-size: 17px; margin: 4px 0 10px; }
+
+        /* Калькулятор выгоды и аукцион в карточке */
+        .economy-box {
+            background: rgba(0, 230, 118, 0.08); border: 1px solid rgba(0, 230, 118, 0.25);
+            border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; color: #b5f7d4;
+        }
+        .auction-box {
+            background: rgba(255, 184, 0, 0.1); border: 1px solid rgba(255, 184, 0, 0.35);
+            border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; color: #ffe082;
         }
 
-        .why-price-header {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--dymka-gold);
-            text-transform: uppercase;
-            margin-bottom: 6px;
+        /* Блок "Вдвоем с другом" и "Торг" */
+        .action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+        .mini-card-btn {
+            background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px;
+            padding: 10px; text-align: left; cursor: pointer; color: #fff;
         }
+        .mini-card-btn b { display: block; font-size: 11px; color: var(--accent-gold); margin-bottom: 2px; }
+        .mini-card-btn span { font-size: 11px; color: var(--text-sec); }
 
-        .why-price-text {
-            font-size: 13px;
-            color: #e6e6f0;
-            line-height: 1.45;
-            margin-bottom: 10px;
+        .bargain-panel {
+            display: none; background: var(--bg-elevated); border: 1px solid var(--border);
+            border-radius: 10px; padding: 10px; margin-bottom: 14px;
         }
-
-        .bento-metrics {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
+        .bargain-row { display: flex; gap: 6px; margin-top: 6px; }
+        .input-dark {
+            flex: 1; background: #0e0e14; border: 1px solid var(--border); border-radius: 8px;
+            padding: 9px 10px; color: #fff; font-size: 12px; outline: none; width: 100%;
         }
-
-        .metric-tile {
-            background: rgba(10, 10, 14, 0.75);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 8px;
-            text-align: center;
+        .btn-small {
+            background: var(--accent-blue); color: #fff; border: none; border-radius: 8px;
+            padding: 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; cursor: pointer;
         }
+        .bargain-msg { font-size: 11px; margin-top: 6px; line-height: 1.35; }
 
-        .metric-val {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--dymka-emerald);
+        /* Таблица "Рентген 1 в 1" */
+        .xray-table {
+            width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 11px;
+            background: var(--bg-elevated); border-radius: 10px; overflow: hidden;
         }
+        .xray-table th, .xray-table td { padding: 8px; text-align: left; border-bottom: 1px solid var(--border); }
+        .xray-table th { color: var(--text-sec); font-family: 'JetBrains Mono', monospace; font-size: 10px; }
+        .xray-table td.our-col { color: var(--accent-green); font-weight: 600; }
 
-        .metric-name {
-            font-size: 10px;
-            color: var(--text-sec);
-            margin-top: 2px;
-        }
+        .section-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--text-sec); text-transform: uppercase; margin: 14px 0 6px; }
+        .modal-desc { font-size: 13px; line-height: 1.5; color: #dcdce5; white-space: pre-line; }
 
-        .upsell-box {
-            background: rgba(255, 184, 0, 0.08);
-            border: 1px dashed rgba(255, 184, 0, 0.45);
-            border-radius: 12px;
-            padding: 11px 12px;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
+        .review-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+        .review-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 11px; font-weight: 600; }
+        .review-text { font-size: 12px; color: #d0d0dc; }
 
-        .upsell-info { font-size: 12px; color: #f2e2b6; line-height: 1.35; }
-        .upsell-btn {
-            background: var(--dymka-gold);
-            color: #000;
-            border: none;
-            border-radius: 8px;
-            padding: 7px 10px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-        }
-
-        .trust-box {
-            background: rgba(0, 230, 118, 0.08);
-            border: 1px solid rgba(0, 230, 118, 0.25);
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 12px;
-            color: #a5f5cc;
-            margin-bottom: 14px;
-            line-height: 1.4;
-        }
-
-        .section-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-sec);
-            text-transform: uppercase;
-            margin: 16px 0 8px;
-        }
-
-        .modal-desc { font-size: 14px; line-height: 1.5; color: #dcdce5; white-space: pre-line; }
-
+        /* Кнопки внизу карточки */
         .modal-footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            max-width: 640px;
-            margin: 0 auto;
-            background: rgba(18, 18, 24, 0.96);
-            padding: 12px 16px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            gap: 8px;
+            position: fixed; bottom: 0; left: 0; right: 0; max-width: 640px; margin: 0 auto;
+            background: rgba(18, 18, 24, 0.96); padding: 10px 14px; border-top: 1px solid var(--border);
+            display: flex; gap: 6px; flex-wrap: wrap;
         }
-
-        .add-cart-btn {
-            background: var(--bg-elevated);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 12px;
-            padding: 14px 16px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
+        .btn-sec {
+            background: var(--bg-elevated); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px; padding: 11px 12px; font-family: 'JetBrains Mono', monospace;
+            font-size: 11px; font-weight: 700; cursor: pointer;
         }
-
-        .buy-cta {
-            flex: 1;
-            background: linear-gradient(90deg, var(--dymka-red) 0%, #ff5238 100%);
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            padding: 14px;
-            font-family: 'Unbounded', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
+        .btn-main {
+            flex: 1; background: linear-gradient(90deg, var(--accent-red), #ff5238); color: #fff;
+            border: none; border-radius: 10px; padding: 11px; font-family: 'Unbounded', sans-serif;
+            font-size: 11px; font-weight: 600; cursor: pointer;
         }
-
+/* Плавающая корзина */
         .floating-cart {
-            position: fixed;
-            bottom: 14px;
-            left: 14px;
-            right: 14px;
-            max-width: 612px;
-            margin: 0 auto;
-            background: linear-gradient(90deg, #1a5fb4 0%, #2979ff 100%);
-            color: #fff;
-            border-radius: 14px;
-            padding: 13px 16px;
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            z-index: 40;
-            box-shadow: 0 8px 28px rgba(41, 121, 255, 0.45);
-            cursor: pointer;
-            animation: sheetUp 0.25s ease;
+            position: fixed; bottom: 14px; left: 14px; right: 14px; max-width: 612px; margin: 0 auto;
+            background: linear-gradient(90deg, #1a5fb4, #2979ff); color: #fff; border-radius: 12px;
+            padding: 12px 16px; display: none; align-items: center; justify-content: space-between;
+            z-index: 40; box-shadow: 0 8px 25px rgba(41, 121, 255, 0.45); cursor: pointer;
         }
-
-        .floating-cart b { font-family: 'Unbounded', sans-serif; font-size: 13px; }
+        .floating-cart b { font-family: 'Unbounded', sans-serif; font-size: 12px; }
         .floating-cart span { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
 
-        .cart-item-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--bg-elevated);
-            padding: 10px 12px;
-            border-radius: 10px;
-            margin-bottom: 8px;
-            border: 1px solid var(--border);
+        /* Прогресс-бар подарка от 5000 руб */
+        .gift-progress-box {
+            background: rgba(255, 184, 0, 0.08); border: 1px solid rgba(255, 184, 0, 0.3);
+            border-radius: 10px; padding: 10px; margin-bottom: 12px;
         }
+        .gift-text { font-size: 11px; color: #ffe082; margin-bottom: 6px; font-weight: 500; }
+        .progress-track { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent-gold); width: 0%; transition: width 0.3s ease; }
 
-        .cart-item-name { font-size: 13px; font-weight: 500; }
-        .cart-item-price { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--dymka-emerald); }
-        .cart-del {
-            background: rgba(255, 42, 75, 0.2);
-            color: var(--dymka-red);
-            border: none;
-            border-radius: 6px;
-            padding: 4px 8px;
-            font-size: 12px;
-            cursor: pointer;
+        .cart-row { display: flex; justify-content: space-between; align-items: center; background: var(--bg-elevated); padding: 9px 11px; border-radius: 9px; margin-bottom: 6px; border: 1px solid var(--border); }
+        .cart-del { background: rgba(255, 42, 75, 0.2); color: var(--accent-red); border: none; border-radius: 5px; padding: 4px 8px; font-size: 11px; cursor: pointer; }
+
+        .check-option {
+            display: flex; align-items: flex-start; gap: 8px; background: var(--bg-elevated);
+            padding: 10px; border-radius: 9px; border: 1px solid var(--border); margin-bottom: 8px; cursor: pointer; font-size: 12px;
         }
+        .check-option input { margin-top: 2px; accent-color: var(--accent-green); }
 
-        .spot-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
+        .spot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
         .spot-btn {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            color: var(--text-sec);
-            padding: 11px 8px;
-            border-radius: 10px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            text-align: center;
+            background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-sec);
+            padding: 10px 6px; border-radius: 9px; font-size: 11px; font-weight: 600; cursor: pointer; text-align: center;
         }
+        .spot-btn.selected { background: rgba(0, 230, 118, 0.14); border-color: var(--accent-green); color: #fff; }
 
-        .spot-btn.selected {
-            background: rgba(0, 230, 118, 0.14);
-            border-color: var(--dymka-emerald);
-            color: #fff;
-        }
-
-        .note-input {
-            width: 100%;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 11px 12px;
-            color: #fff;
-            font-family: 'Inter', sans-serif;
-            font-size: 13px;
-            outline: none;
-        }
+        .dev-footer { position: relative; z-index: 10; max-width: 640px; margin: 24px auto 0; padding: 16px; text-align: center; border-top: 1px solid var(--border); }
+        .nexus-link { display: inline-flex; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #b0b0c0; text-decoration: none; background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 6px 12px; border-radius: 16px; }
     </style>
-</head>
-<body>
+</head><body>
 
-    <div class="dymka-bg"></div>
+    <div class="bg-grid"></div>
 
-    <div class="dymka-floats">
-        <div class="float-toy toy-1">
-            <svg viewBox="0 0 64 64" fill="none">
-                <path d="M18 48V34C18 28 22 24 28 24H38L44 12L50 16L46 28C48 31 48 36 48 48" stroke="#ff2a4b" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="28" cy="34" r="4" stroke="#ffb800" stroke-width="2.5"/>
-                <circle cx="39" cy="34" r="3" fill="#2979ff"/>
-                <path d="M14 48H22M44 48H52" stroke="#00e676" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-            <span>VYATKA</span>
-        </div>
-
-        <div class="float-toy toy-2">
-            <svg viewBox="0 0 64 64" fill="none">
-                <path d="M14 38C14 22 24 14 36 14C48 14 54 24 54 38" stroke="#ffb800" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="34" cy="24" r="4" stroke="#ff2a4b" stroke-width="2.5"/>
-                <circle cx="24" cy="30" r="3" fill="#00e676"/>
-                <circle cx="44" cy="30" r="3" fill="#2979ff"/>
-                <path d="M26 48L32 34L38 48H26Z" stroke="#ff2a4b" stroke-width="2.5"/>
-            </svg>
-            <span>DYMKA</span>
-        </div>
-
-        <div class="float-toy toy-3">
-            <svg viewBox="0 0 64 64" fill="none">
-                <path d="M24 20C24 14 32 14 32 20C36 16 40 20 36 24" stroke="#ff2a4b" stroke-width="3" stroke-linecap="round"/>
-                <path d="M22 26C22 38 30 44 42 40C46 34 44 26 36 26H22Z" stroke="#2979ff" stroke-width="3"/>
-                <circle cx="32" cy="33" r="4" fill="#ffb800"/>
-                <path d="M30 42V50M36 42V50" stroke="#00e676" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-            <span>KHLYNOV</span>
-        </div>
-
-        <div class="float-toy toy-4">
-            <svg viewBox="0 0 64 64" fill="none">
-                <rect x="18" y="24" width="28" height="18" rx="9" stroke="#00e676" stroke-width="3"/>
-                <circle cx="44" cy="24" r="6" stroke="#ffb800" stroke-width="2.5"/>
-                <circle cx="27" cy="33" r="3.5" fill="#ff2a4b"/>
-                <circle cx="36" cy="33" r="3.5" fill="#2979ff"/>
-                <path d="M23 42V50M41 42V50" stroke="#ffb800" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-            <span>KIROV 43</span>
-        </div>
-    </div>
-
+    <!-- Шапка с манифестом и кнопками активности -->
     <div class="header">
         <div class="header-inner">
             <div class="brand-row">
-                <div class="brand-title">ВЯТКА<span>.TECH</span></div>
-                <div class="live-badge"><span class="pulse-dot"></span> В НАЛИЧИИ • 43</div>
+                <div class="brand-title">MAXI<span>.STORE</span> 43</div>
+                <div class="header-actions">
+                    <button class="concierge-pill" onclick="openModal('concierge-modal')">Найти дешевле Ozon</button>
+                    <div class="streak-pill" id="streak-badge" onclick="showStreakInfo()">День 1/3</div>
+                </div>
             </div>
-            <div class="sub-info">Встреча: Филармония / Море Парк • Проверка перед оплатой</div>
+            <div class="manifesto">
+                На маркетплейсах — лотерея с качеством и 4 дня ожидания. На Авито — покупка вслепую у случайных продавцов. <b>Здесь — отборные гаджеты, одежда и сумки в наличии в Кирове. Встречаемся, вскрываем, тестируете 10 минут — платите только если всё устраивает.</b>
+            </div>
             <div class="dymka-line"></div>
         </div>
     </div>
 
-        <div class="shop-tg-bar">
-                                      <a href="#" target="_blank" onclick="this.href='https://t.me' + '/Maxi_shop_lard'" class="shop-tg-link">
-
-            <span>Канал магазина: новые привозы и обзоры</span>
+    <!-- Основной канал магазина -->
+    <div class="tg-banner">
+        <a href="#" id="shop-tg-btn" target="_blank" class="tg-link">
+            <span>Канал магазина: новые привозы и дневные промокоды</span>
             <b>@Maxi_shop_lard -></b>
         </a>
     </div>
 
-    <div class="controls">
-        <button class="chip chip-random" onclick="shuffleProducts()">Случайно</button>
-        <button class="chip active" onclick="filterCategory('all', this)">Все</button>
-        <button class="chip" onclick="filterCategory('audio', this)">Наушники</button>
-        <button class="chip" onclick="filterCategory('watch', this)">Часы</button>
-        <button class="chip" onclick="filterCategory('power', this)">Питание</button>
-        <button class="chip" onclick="filterCategory('acc', this)">Аксессуары</button>
-        <button class="chip" onclick="filterCategory('clothes', this)">Одежда</button>
+    <!-- Двухуровневая навигация (4 главных раздела) -->
+    <div class="nav-primary">
+        <button class="tab-btn active" onclick="selectPrimaryTab('all', this)">Всё</button>
+        <button class="tab-btn" onclick="selectPrimaryTab('tech', this)">Электроника</button>
+        <button class="tab-btn" onclick="selectPrimaryTab('fashion', this)">Одежда и Сумки</button>
+        <button class="tab-btn flash-tab" onclick="selectPrimaryTab('flash', this)">Товар дня</button>
     </div>
 
+    <!-- Выезжающие подкатегории -->
+    <div class="nav-secondary" id="sub-tech">
+        <button class="sub-chip active" onclick="selectSubCat('tech_all', this)">Все гаджеты</button>
+        <button class="sub-chip" onclick="selectSubCat('audio', this)">Наушники</button>
+        <button class="sub-chip" onclick="selectSubCat('watch', this)">Часы</button>
+        <button class="sub-chip" onclick="selectSubCat('power', this)">Питание</button>
+        <button class="sub-chip" onclick="selectSubCat('acc', this)">Аксессуары</button>
+    </div>
+
+    <div class="nav-secondary" id="sub-fashion">
+        <button class="sub-chip active" onclick="selectSubCat('fashion_all', this)">Всё</button>
+        <button class="sub-chip" onclick="selectSubCat('clothes', this)">Одежда</button>
+        <button class="sub-chip" onclick="selectSubCat('bags', this)">Сумки</button>
+    </div>
+
+    <!-- Таймер для раздела "Товар дня" -->
+    <div class="flash-banner" id="flash-banner">
+        <span>Цена близка к закупке • Обновление через:</span>
+        <b id="flash-timer">23:59:59</b>
+    </div>
+
+    <!-- Сетка товаров -->
     <div class="container">
         <div class="catalog" id="catalog"></div>
     </div>
 
+    <!-- Подвал с каналом проектов -->
     <div class="dev-footer">
-        <p>Следить за новыми проектами и разработками автора:</p>
-        <a href="https://t.me" target="_blank" class="nexus-link">
-            @MaXiLaRd_Nexus • Блог и проекты
+        <a href="#" id="nexus-tg-btn" target="_blank" class="nexus-link">
+            @MaXiLaRd_Nexus • Проекты и разработка
         </a>
     </div>
 
+    <!-- Плавающая корзина -->
     <div class="floating-cart" id="floating-cart" onclick="openCheckout()">
         <div>
             <b id="cart-count-text">Корзина: 0 шт.</b>
-            <div style="font-size: 11px; opacity: 0.9;">Нажмите для выбора места встречи</div>
+            <div style="font-size: 11px; opacity: 0.9;" id="cart-gift-hint">До подарка осталось 5000 ₽</div>
         </div>
         <span id="cart-total-text">0 ₽ -></span>
     </div>
+
+    <!-- 1. Модальное окно товара -->
     <div class="modal-overlay" id="product-modal" onclick="closeModal('product-modal')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
             <button class="modal-close" onclick="closeModal('product-modal')">✕</button>
             <div class="gallery" id="modal-gallery"></div>
             <div class="modal-content">
                 <div class="price-row">
-                    <span class="price-new" id="modal-price" style="font-size: 22px;"></span>
-                    <span class="price-old" id="modal-old-price" style="font-size: 14px;"></span>
+                    <span class="price-new" id="modal-price" style="font-size: 20px;"></span>
+                    <span class="price-old" id="modal-old-price" style="font-size: 13px;"></span>
                 </div>
                 <div class="modal-title" id="modal-title"></div>
 
-                <div class="upsell-box" id="modal-upsell" style="display: none;">
-                    <div class="upsell-info" id="upsell-text"></div>
-                    <button class="upsell-btn" id="upsell-add-btn">+ ДОБАВИТЬ</button>
+                <!-- Блок обратного аукциона (если включён) -->
+                <div class="auction-box" id="modal-auction-box" style="display: none;"></div>
+
+                <!-- Калькулятор выгоды -->
+                <div class="economy-box" id="modal-economy-box" style="display: none;"></div>
+
+                <!-- Кнопки: Вдвоем с другом и Предложить свою цену -->
+                <div class="action-grid" id="modal-special-actions">
+                    <button class="mini-card-btn" id="btn-duo">
+                        <b>Вдвоём с другом</b>
+                        <span id="duo-price-label">Дешевле при покупке 2 шт.</span>
+                    </button>
+                    <button class="mini-card-btn" id="btn-bargain-toggle" onclick="toggleBargain()">
+                        <b>Предложить свою цену</b>
+                        <span>Онлайн-торг без воды</span>
+                    </button>
                 </div>
 
-                <div class="why-price-box">
-                    <div class="why-price-header">ПОЧЕМУ ТАКАЯ ЦЕНА И НАЧИНКА</div>
-                    <div class="why-price-text" id="modal-why"></div>
-                    <div class="bento-metrics" id="modal-metrics"></div>
+                <!-- Панель онлайн-торга -->
+                <div class="bargain-panel" id="bargain-panel">
+                    <div style="font-size: 11px; color: var(--text-sec);">Введите сумму, за которую готовы забрать сегодня в Кирове:</div>
+                    <div class="bargain-row">
+                        <input type="number" id="bargain-input" class="input-dark" placeholder="Например: 3100">
+                        <button class="btn-small" onclick="checkBargain()">ПРОВЕРИТЬ</button>
+                    </div>
+                    <div class="bargain-msg" id="bargain-msg"></div>
                 </div>
 
-                <div class="trust-box">
-                    Встреча у Филармонии или в Море Парке. Любые проверки перед оплатой: звук, анимация, микрофон, серийник.
-                </div>
+                <!-- Таблица Рентген 1 в 1 -->
+                <div class="section-label">Честное сравнение 1 в 1</div>
+                <table class="xray-table" id="modal-xray"></table>
 
-                <div class="section-label">Описание и комплект</div>
+                <div class="section-label">Характеристики и комплект</div>
                 <div class="modal-desc" id="modal-desc"></div>
 
                 <div class="section-label">Отзывы покупателей</div>
-                <div id="modal-reviews" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                <div id="modal-reviews" style="display: flex; flex-direction: column; gap: 6px;"></div>
             </div>
-            <div class="modal-footer">
-                <button class="add-cart-btn" id="modal-add-cart-btn">+ В КОРЗИНУ</button>
-                <button class="buy-cta" id="modal-buy-btn">ЗАБРАТЬ СЕЙЧАС</button>
-            </div>
+
+            <div class="modal-footer" id="modal-footer-btns"></div>
         </div>
     </div>
 
+    <!-- 2. Модальное окно корзины и оформления заказа -->
     <div class="modal-overlay" id="checkout-modal" onclick="closeModal('checkout-modal')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
             <button class="modal-close" onclick="closeModal('checkout-modal')">✕</button>
             <div class="modal-content">
                 <div class="modal-title">Оформление заказа</div>
-                <div class="section-label">Выбранные товары</div>
+
+                <!-- Шкала подарка от 5000 руб -->
+                <div class="gift-progress-box">
+                    <div class="gift-text" id="gift-progress-text">Добавьте товаров на 5000 ₽ для подарка</div>
+                    <div class="progress-track"><div class="progress-fill" id="gift-progress-bar"></div></div>
+                </div>
+
+                <div class="section-label">Ваш выбор</div>
                 <div id="checkout-items"></div>
 
-                <div class="section-label">Где удобно встретиться в Кирове?</div>
+                <!-- Доп. опции (Упаковка и VIP-клуб) -->
+                <div class="section-label">Дополнительные опции</div>
+                <label class="check-option">
+                    <input type="checkbox" id="opt-pack" onchange="renderCheckout()">
+                    <div>
+                        <b>Подарочная упаковка (+150 ₽)</b>
+                        <div style="font-size: 11px; color: var(--text-sec);">Чёрный крафт-пакет, наполнитель и открытка</div>
+                    </div>
+                </label>
+                <div id="pack-details-box" style="display: none; margin-bottom: 8px;">
+                    <input type="text" id="pack-note" class="input-dark" placeholder="Уточните: кому подарок и что написать на открытке?">
+                </div>
+
+                <label class="check-option">
+                    <input type="checkbox" id="opt-vip" onchange="renderCheckout()">
+                    <div>
+                        <b>VIP-пакет: Гарантия 6 мес. + Закрытый ТГК (+290 ₽)</b>
+                        <div style="font-size: 11px; color: var(--text-sec);">Обмен при поломке полгода + доступ в закрытый чат с закупками и опросами</div>
+                    </div>
+                </label>
+
+                <!-- Промокод и Ник друга -->
+                <div class="section-label">Бонусы и промокоды</div>
+                <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px;">
+                    <input type="text" id="promo-input" class="input-dark" placeholder="Промокод из @Maxi_shop_lard (выкладываем днём)">
+                    <input type="text" id="ref-input" class="input-dark" placeholder="Ник друга, который посоветовал (@username — бонус 200₽)">
+                </div>
+
+                <div class="section-label">Где встречаемся в Кирове?</div>
                 <div class="spot-grid">
                     <button class="spot-btn selected" onclick="selectSpot('У Филармонии', this)">У Филармонии</button>
                     <button class="spot-btn" onclick="selectSpot('Море Парк', this)">Море Парк</button>
                     <button class="spot-btn" onclick="selectSpot('Центр / Театралка', this)">Центр / Театралка</button>
-                    <button class="spot-btn" onclick="selectSpot('Доставка по городу', this)">Доставка по городу</button>
+                    <button class="spot-btn" onclick="selectSpot('Доставка по Кирову', this)">Доставка по Кирову</button>
                 </div>
 
-                <div class="section-label">Пожелания или вопрос (необязательно)</div>
-                <input type="text" id="order-note" class="note-input" placeholder="Например: нужен черный ремешок или заберу сегодня после 18:00">
+                <input type="text" id="order-note" class="input-dark" placeholder="Комментарий к заказу (удобное время, цвет ремешка и т.д.)">
             </div>
             <div class="modal-footer">
-                <button class="buy-cta" id="confirm-order-btn" onclick="sendOrderToTg()">ОТПРАВИТЬ ЗАКАЗ В ТГ</button>
+                <button class="btn-main" id="confirm-order-btn" onclick="sendOrderToTg()">ОТПРАВИТЬ ЗАКАЗ В ТГ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Модальное окно консьерж-поиска -->
+    <div class="modal-overlay" id="concierge-modal" onclick="closeModal('concierge-modal')">
+        <div class="modal-sheet" onclick="event.stopPropagation()" style="padding-bottom: 30px;">
+            <button class="modal-close" onclick="closeModal('concierge-modal')">✕</button>
+            <div class="modal-content">
+                <div class="modal-title">Найти дешевле Ozon / WB</div>
+                <p style="font-size: 12px; color: var(--text-sec); line-height: 1.4;">
+                    Не нашли нужные наушники, часы, сумку или одежду в наличии? Скиньте ссылку или название товара с маркетплейса — я проверю наличие у оптовых поставщиков и привезу в Киров дешевле на 15–30%.
+                </p>
+                <div class="section-label">Что нужно найти?</div>
+                <input type="text" id="concierge-link" class="input-dark" placeholder="Вставьте ссылку с Ozon/WB или название модели" style="margin-bottom: 8px;">
+                <input type="text" id="concierge-price" class="input-dark" placeholder="Какая сейчас цена на маркетплейсе?" style="margin-bottom: 14px;">
+                <button class="btn-main" style="width: 100%;" onclick="sendConciergeToTg()">УЗНАТЬ МОЮ ЦЕНУ В ТГ</button>
             </div>
         </div>
     </div>
     <script>
-        // =====================================================================
-        // 1. ТВОИ КОНТАКТЫ И ССЫЛКИ (ВСЕ УЖЕ ВПИСАНО)
-        // =====================================================================
-        const SELLER_USERNAME = "MaXiLaRd";
-        const SHOP_TG_URL = "https://t.me" + "/Maxi_shop_lard";
-        const NEXUS_TG_URL = "https://t.me" + "/MaXiLaRd_Nexus";
+        // ==========================================
+        // 1. НАСТРОЙКИ АККАУНТОВ И ПРОМОКОДОВ
+        // ==========================================
+        const TG_MANAGER = "MaXiLaRd";
+        const TG_SHOP_CHANNEL = "Maxi_shop_lard";
+        const TG_DEV_CHANNEL = "MaXiLaRd_Nexus";
 
-        document.querySelector('.shop-tg-link').href = SHOP_TG_URL;
-        document.querySelector('.nexus-link').href = NEXUS_TG_URL;
+        // Промокоды (можно менять в любой момент перед постом в ТГК)
+        const PROMO_CODES = {
+            "KIROV43": 200,
+            "MAXI300": 300,
+            "LARD": 250
+        };
 
-        // =====================================================================
-        // 2. БАЗА ТОВАРОВ
-        // ПОДСКАЗКА ПО КАТЕГОРИЯМ (поле category):
-        // "audio" — Наушники | "watch" — Часы | "power" — Питание
-        // "acc" — Аксессуары | "clothes" — Одежда
-        // =====================================================================
-        let products = [
-            // ================= НАЧАЛО ТОВАРА 1 =================
+        // ==========================================
+        // 2. КАТАЛОГ ТОВАРОВ (РЕДАКТИРУЕТСЯ ЗДЕСЬ)
+        // ==========================================
+               const PRODUCTS = [
             {
                 id: 1,
-                category: "audio",
-                inStock: true,          // true = В наличии | false = Разобрали (кнопка брони)
-                glow: true,             // true = Неоновая подсветка карточки | false = обычная
-                badge: "Хит Кирова",    // Плашка сверху слева (можно оставить "")
-                chipName: "AIROHA", // Плашка с чипом внизу фото
-                name: "Galaxy Buds4 Pro",
+                title: "Galaxy Buds4 Pro",
+                mainCat: "tech",
+                subCat: "audio",
+                isFlash: true,
                 price: 1200,
                 oldPrice: 2000,
+                marketPrice: 2200,
+                duoPrice: 1090,
+                minOffer: 1100,
+                auction: { active: false, startDate: "2026-12-01", step: 100, minPrice: 1090 },
+                inStock: true,
+                badge: "ХИТ КИРОВА",
+                chip: "AIROHA",
                 rating: "4.9",
                 reviewsCount: 4,
-
-                // КУДА ВСТАВЛЯТЬ ФОТО (до 10 штук через запятую в кавычках):
-                // Загрузи фото на GitHub и впиши названия: ["pods1.jpg", "pods2.jpg"]
-                photos: ["111.jpg","12.png","13.png","101.png","102.png"],
-
-                // УМНАЯ ДОПРОДАЖА (если не нужна — напиши: upsell: null,):
-                upsell: {
-                    text: "Защитный силиконовый чехол на кейс (чёрный / прозрачный)",
-                    name: "Силиконовый чехол для AirPods 4",
-                    price: 90
-                },
-
-                // БЛОК "ПОЧЕМУ ТАКАЯ ЦЕНА И НАЧИНКА":
-                whyPrice: "В дешёвых копиях  стоит слабый чип Jerry — там хрипит бас и через месяц умирает батарея. Здесь стоит топовый чип Airoha: чистый звук, ,беспроводная связь до 12м и реальный заряд до 6.5 часов.",
-                metrics: [
-                    { val: "8/10", name: "Звук и басс" },
-                    { val: "9/10",  name: "Радиус" },
-                    { val: "6.5 ч", name: "Заряд " }
+                images: ["111.jpg", "12.png", "13.png", "101.png", "102.png"],
+                xray: [
+                    ["Чип", "Слабый Jerry (хрипит)", "Топовый чип Airoha", "Оригинал"],
+                    ["Связь", "Отваливается на улице", "Стабильно до 12 м", "До 12 м"],
+                    ["Заряд", "1.5–2 часа", "Реальные 6.5 часов", "6.5+ ч"]
                 ],
-
-                // ОПИСАНИЕ (\n — перенос строкиОригинальная анимация при открытии кейса\n• Картонная ванночка, плотный шарнир, все гравировки 1:1\n• Серийный номер пробивается на официальном сайте\n• В комплекте: наушники, кейс, документация",):
-                desc: "• Внутриканальные\n• В комплекте: запасные амбюшуры, кабель для зарядки, мукулатура 1:1\n•Защита IP57",
-
-                // ОТЗЫВЫ:
+                desc: "• Внутриканальные\n• В комплекте: запасные амбушюры, кабель для зарядки, макулатура 1:1\n• Защита IP57\n\nВ дешёвых копиях стоит слабый чип Jerry — там хрипит бас и через месяц умирает батарея. Здесь стоит топовый чип Airoha: чистый звук, беспроводная связь до 12м и реальный заряд до 6.5 часов.",
                 reviews: [
-                    { author: "Дмитрий", rating: 5, text: "встретились все проверил звук реально удивил за эти деньги" },
-                    { author: "ri57", rating: 5, text: "все отлично" },
-                    { author: "Артем Корвич.", rating: 5, text: " срабатывают сразу от оригинала вообще не отличить спасибо" },
-                    { author: "Макс", rating: 4, text: "норм за свой прайс " }
+                    { name: "Дмитрий", text: "встретились все проверил звук реально удивил за эти деньги" },
+                    { name: "ri57", text: "все отлично" },
+                    { name: "Артем Корвич.", text: "срабатывают сразу от оригинала вообще не отличить спасибо" },
+                    { name: "Макс", text: "норм за свой прайс" }
                 ]
             },
-            // ================= КОНЕЦ ТОВАРА 1 =================
-
-                        // ================= НАЧАЛО ТОВАРА 2 =================
             {
                 id: 2,
-                category: "watch",
+                title: "Smart Watch Ultra 49mm (AMOLED + ИИ)",
+                mainCat: "tech",
+                subCat: "watch",
+                isFlash: false,
+                price: 3290,
+                oldPrice: 4490,
+                marketPrice: 4900,
+                duoPrice: 2990,
+                minOffer: 3050,
+                auction: { active: false, startDate: "2026-12-01", step: 100, minPrice: 2990 },
                 inStock: true,
-                glow: true,
                 badge: "AMOLED • AI",
-                chipName: "SIFLI SF32LB525",
-                name: "Smart Watch Ultra 49mm (AMOLED + ИИ)",
-                price: 3290, // <-- Поставь свою цену
-                oldPrice: null, // <-- Поставь старую цену (или null, если без скидки)
-                rating: null,
+                chip: "SIFLI SF32LB525",
+                rating: "5.0",
                 reviewsCount: 0,
-
-                // КУДА ВСТАВЛЯТЬ ФОТО:
-                photos: ["201.png","202.png","203.png","204.png","205.png","206.png"],
-
-                upsell: {
-                    text: "Защитное стекло 49mm на экран",
-                    name: "Защитное стекло для Watch 49mm",
-                    price: 250
-                },
-
-                whyPrice: "Процессор SiFli SF32LB525 и 1 ГБ встроенной памяти — интерфейс работает плавно без задержек, можно загрузить музыку прямо на часы и подключить к ним наушники без телефона. Есть встроенный ИИ-помощник и двусторонний голосовой переводчик на 21 язык.",
-                metrics: [
-                    { val: "AMOLED", name: "2.02\" 410×494" },
-                    { val: "1 ГБ",   name: "Своя память" },
-                    { val: "ИИ + 21", name: "Язык перевода" }
+                images: ["201.png", "202.png", "203.png", "204.png", "205.png", "206.png"],
+                xray: [
+                    ["Экран", "Тусклый TFT", "AMOLED 2.02\" (410×494)", "OLED Retina"],
+                    ["Память", "Нет своей памяти", "1 ГБ + музыка без телефона", "Встроенная"],
+                    ["Фишки", "Только время и шаги", "ИИ-помощник + переводчик 21 яз.", "Смарт-функции"]
                 ],
-
                 desc: "• Экран: сенсорный AMOLED 2.02\" (410×494 px), активация при поднятии запястья\n• Корпус: 49 мм, цинковый сплав с отделкой IML, пылевлагозащита IP67\n• Связь и звук: звонки и разговоры с часов, подключение TWS-наушников напрямую, Bluetooth 5.3\n• Функции: ИИ-помощник (ответы на вопросы, напоминания), голосовой переводчик на 21 язык, диктофон, уведомления, погода, управление музыкой\n• Датчики и спорт: пульсометр Zhanheng 1688, датчик движения SC7A20H, спорт-режимы, трекинг сна и шагов\n• Батарея и софт: 260 мАч, совместимость с iOS 14+ и Android 8+ (приложение Wearfit Pro)\n• Комплектация: часы, 2 ремешка (силиконовый и тканевый), кабель USB-C, документация",
-
                 reviews: []
             },
-            // ================= КОНЕЦ ТОВАРА 2 =================
-
-
-                       // ================= НАЧАЛО ТОВАРА 3 =================
             {
                 id: 3,
-                category: "power",
-                inStock: true,
-                glow: false,
-                badge: "Strong MagSafe",
-                chipName: "MAGSAFE • TYPE-C",
-                name: "MagSafe Battery Pack 5000 mAh",
+                title: "MagSafe Battery Pack 5000 mAh",
+                mainCat: "tech",
+                subCat: "power",
+                isFlash: true,
                 price: 600,
-                oldPrice: null, // <-- Поставь null, если не хочешь зачёркнутую цену
-                rating: 5.0,
+                oldPrice: 990,
+                marketPrice: 1200,
+                duoPrice: 520,
+                minOffer: 550,
+                auction: { active: false, startDate: "2026-12-01", step: 50, minPrice: 500 },
+                inStock: true,
+                badge: "STRONG MAGSAFE",
+                chip: "MAGSAFE • TYPE-C",
+                rating: "5.0",
                 reviewsCount: 2,
-
-                // КУДА ВСТАВЛЯТЬ ФОТО:
-                photos: ["21.png","22.png"],
-
-                upsell: null,
-
-                whyPrice: "Главная причина выбрать эту модель за 600 ₽ — усиленный магнит. В отличие от дешёвых вариантов с маркетплейсов, телефон не сползает вниз: можно спокойно держать конструкцию за сам повербанк. Подходит для iPhone с MagSafe и смартфонов Samsung с беспроводной зарядкой (через магнитный чехол или кольцо).",
-                metrics: [
-                    { val: "STRONG", name: "Усиленный магнит" },
-                    { val: "5000",   name: "Номинал mAh" },
-                    { val: "Type-C", name: "Разъём зарядки" }
+                images: ["21.png", "22.png"],
+                xray: [
+                    ["Магнит", "Сползает вниз", "Усиленный магнит (держит на весу)", "Неодим"],
+                    ["Корпус", "Царапает крышку", "Матовый Soft-Touch", "Soft-Touch"],
+                    ["Анимация", "Нет", "Анимация заряда iOS", "Есть"]
                 ],
-
                 desc: "• Крепление: сильный магнит MagSafe, плотная фиксация без люфта\n• Совместимость: iPhone с MagSafe и модели Samsung с поддержкой беспроводной зарядки\n• Корпус: матовое покрытие Soft-Touch, не царапает крышку смартфона\n• Аккумулятор: Li-ion, номинальная мощность 5000 мАh (рабочая ёмкость 1460 мАч)\n• Питание: беспроводная зарядка, мощность 5 Вт, разъём Type-C, защита от перегрева\n• Комплектация: внешний аккумулятор, документация",
-
                 reviews: [
-                    { author: "Владимир Л.", rating: 5, text: "магнит крепкий анимация есть" },
-                    { author: "Саша Д.", rating: 5, text: "отлично" }]
+                    { name: "Владимир Л.", text: "магнит крепкий анимация есть" },
+                    { name: "Саша Д.", text: "отлично" }
+                ]
             },
-            // ================= КОНЕЦ ТОВАРА 3 =================
-
-
-                       // ================= НАЧАЛО ТОВАРА 4 =================
             {
                 id: 4,
-                category: "acc",
-                inStock: true,
-                glow: false,
-                badge: "Эко-кожа • 350₽",
-                chipName: "MAGNET N52",
-                name: "Картхолдер MagSafe (Эко-кожа)",
+                title: "Картхолдер MagSafe (Эко-кожа)",
+                mainCat: "tech",
+                subCat: "acc",
+                isFlash: false,
                 price: 350,
                 oldPrice: 590,
+                marketPrice: 750,
+                duoPrice: 290,
+                minOffer: 300,
+                auction: { active: false, startDate: "2026-12-01", step: 50, minPrice: 300 },
+                inStock: true,
+                badge: "ЭКО-КОЖА • 350₽",
+                chip: "MAGNET N52",
                 rating: "5.0",
                 reviewsCount: 1,
-
-                // КУДА ВСТАВЛЯТЬ ФОТО:
-                photos: ["500.png","501.png","502.png"],
-
-                upsell: null,
-
-                whyPrice: "В автобусе или на кассе не нужно рыться по карманам в поисках кошелька — телефон всегда в руке, а карта выдвигается одним пальцем через вырез сзади. Это намного удобнее платёжного стикера: стикер клеится намертво, портит вид корпуса, мешает беспроводной зарядке и работает только с одним банком, а сюда помещается до 3 карт и проездной.",
-                metrics: [
-                    { val: "3 шт",   name: "Карты внутри" },
-                    { val: "N52",    name: "Крепкий магнит" },
-                    { val: "1 сек",  name: "Снять / надеть" }
+                images: ["500.png", "501.png", "502.png"],
+                xray: [
+                    ["Удобство", "Стикер портит корпус", "Снимается за 1 секунду", "MagSafe"],
+                    ["Вместимость", "1 карта", "До 3 карт + проездной", "До 3 карт"],
+                    ["Защита", "Нет экранирования", "Защита карт от размагничивания", "Есть"]
                 ],
-
                 desc: "• Материал: плотная износостойкая эко-кожа, ровная прошивка по краям\n• Защита карт: экранированный внутренний слой защищает банковские карты от размагничивания\n• Удобство: специальное окошко на задней стенке для быстрого извлечения карты большим пальцем\n• Совместимость: iPhone 12 / 13 / 14 / 15 / 16 и любые чехлы с кольцом MagSafe",
-
                 reviews: [
-                    { author: "Егор", rating: 5, text: "в автобусе реально выручает не надо кошелек доставать магнит держит крепко" },
+                    { name: "Егор", text: "в автобусе реально выручает не надо кошелек доставать магнит держит крепко" }
                 ]
             },
-            // ================= КОНЕЦ ТОВАРА 4 =================
-
-
-            // ================= НАЧАЛО ТОВАРА 5 (ПРИМЕР КАТЕГОРИИ ОДЕЖДА) =================
             {
                 id: 5,
-                category: "clothes",
-                inStock: true,
-                glow: false,
-                badge: "Скоро привоз",
-                chipName: "100% COTTON",
-                name: "Оверсайз худи / Джинсы (Анонс)",
+                title: "Оверсайз худи / Джинсы (Анонс)",
+                mainCat: "fashion",
+                subCat: "clothes",
+                isFlash: false,
                 price: 2990,
                 oldPrice: 4200,
-                rating: "0.0",
+                marketPrice: 4600,
+                duoPrice: 2690,
+                minOffer: 2750,
+                auction: { active: false, startDate: "2026-12-01", step: 100, minPrice: 2690 },
+                inStock: true,
+                badge: "СКОРО ПРИВОЗ",
+                chip: "100% COTTON",
+                rating: "5.0",
                 reviewsCount: 0,
-
-                // КУДА ВСТАВЛЯТЬ ФОТО:
-                photos: [],
-
-                upsell: null,
-
-                whyPrice: "Плотный хлопок 380–420 г/м², ровные швы и правильный оверсайз-крой, который держит форму после стирок, в отличие от тонкой синтетики.",
-                metrics: [
-                    { val: "400г", name: "Плотность ткани" },
-                    { val: "S-XL", name: "Размеры" },
-                    { val: "1:1",  name: "Крой и бирки" }
+                images: [],
+                xray: [
+                    ["Ткань", "Тонкая синтетика", "Плотный хлопок 380–420 г/м²", "Хлопок 400г"],
+                    ["Крой", "Маломерит", "Правильный оверсайз S–XL", "Оверсайз"],
+                    ["Покупка", "Вслепую", "Примерка перед оплатой в Кирове", "Примерка"]
                 ],
-
                 desc: "• Примерка перед покупкой в Кирове\n• Актуальные размеры уточняйте при заказе\n• Новые модели выкладываем в канал @Maxi_shop_lard",
-
                 reviews: []
             },
-            // ================= КОНЕЦ ТОВАРА 5 =================
-                        // ================= НАЧАЛО ТОВАРА 6 =================
             {
                 id: 6,
-                category: "watch",
-                inStock: true,
-                glow: true,
-                badge: "51mm • 600 mAh",
-                chipName: "CHIP JL7012",
-                name: "Smart Watch Tactix 8 51mm AMOLED",
+                title: "Smart Watch Tactix 8 51mm AMOLED",
+                mainCat: "tech",
+                subCat: "watch",
+                isFlash: false,
                 price: 2900,
                 oldPrice: 3900,
+                marketPrice: 4800,
+                duoPrice: 2650,
+                minOffer: 2700,
+                auction: { active: true, startDate: "2026-12-05", step: 100, minPrice: 2600 },
+                inStock: true,
+                badge: "51MM • 600 MAH",
+                chip: "CHIP JL7012",
                 rating: "5.0",
                 reviewsCount: 2,
-
-                // КУДА ВСТАВЛЯТЬ ФОТО (впиши названия загруженных картинок):
-                photos: ["300.png","301.png","302.png","303.png","304.png","305.png"],
-
-                upsell: null,
-
-                whyPrice: "На Авито и маркетплейсах эту же самую модель продают с наценкой по 4 500 – 6 000 ₽. Здесь цена 3 400 ₽ без лишних переплат за ту же сборку: массивный корпус 51 мм, экран AMOLED, чип JL7012 и увеличенная батарея на 600 мАч.",
-                metrics: [
-                    { val: "600 mAh", name: "Батарея" },
-                    { val: "51 мм",   name: "Крупный корпус" },
-                    { val: "AMOLED",  name: "Экран 1.53\"" }
+                images: ["300.png", "301.png", "302.png", "303.png", "304.png", "305.png"],
+                xray: [
+                    ["Цена", "4 500 – 6 000 ₽ на Авито", "2 900 ₽ за ту же сборку", "Выгода"],
+                    ["Батарея", "Обычная 220 mAh", "Увеличенная 600 mAh", "600 mAh"],
+                    ["Экран", "Обычный IPS", "Круглый AMOLED 1.53\" (360×360)", "AMOLED"]
                 ],
-
                 desc: "• Экран: круглый AMOLED 1.53 дюйма, разрешение 360×360 px\n• Железо: чип JL7012, встроенная память 256 МБ, Bluetooth 5.3\n• Автономность: увеличенный аккумулятор 600 mAh\n• Приложение: GS Fit (подключение к iOS и Android)\n• Проверка при встрече в Кирове перед оплатой",
-
                 reviews: [
-                    { author: "Сергей", rating: 5, text: "на авито такие же за 5к смотрел здесь забрал за 3400 батарея реально держит долго" },
-                    { author: "Антон", rating: 5, text: "крупные мужские часы сидят плотно экран яркий все норм" }
+                    { name: "Сергей", text: "на авито такие же за 5к смотрел здесь забрал за 3400 батарея реально держит долго" },
+                    { name: "Антон", text: "крупные мужские часы сидят плотно экран яркий все норм" }
                 ]
             },
-            // ================= КОНЕЦ ТОВАРА 6 =================
-                    // ================= НАЧАЛО ТОВАРА 7 =================
             {
                 id: 7,
-                category: "power",
-                inStock: true,
-                glow: false,
-                badge: "Тонкий 6 мм",
-                chipName: "6MM • 15W / 22.5W",
-                name: "MagSafe UltraThin 6mm 5000 mAh",
+                title: "MagSafe UltraThin 6mm 5000 mAh",
+                mainCat: "tech",
+                subCat: "power",
+                isFlash: false,
                 price: 1400,
                 oldPrice: 1900,
+                marketPrice: 2100,
+                duoPrice: 1250,
+                minOffer: 1300,
+                auction: { active: false, startDate: "2026-12-01", step: 50, minPrice: 1250 },
+                inStock: true,
+                badge: "ТОНКИЙ 6 ММ",
+                chip: "6MM • 15W / 22.5W",
                 rating: "5.0",
                 reviewsCount: 1,
-
-                // КУДА ВСТАВЛЯТЬ ФОТО (впиши названия загруженных картинок):
-                photos: ["400.png","401.png","402.png"],
-
-                upsell: null,
-
-                whyPrice: "У других продавцов эта ультратонкая модель стоит от 1 800 ₽ и выше. Здесь цена 1 400 ₽ за ту же сборку толщиной ровно 6 мм — повербанк почти не ощущается на телефоне, спокойно помещается в карман джинсов и поддерживает быструю зарядку как по магниту (15W), так и по кабелю (22.5W).",
-                metrics: [
-                    { val: "6 мм",  name: "Толщина корпуса" },
-                    { val: "22.5W", name: "Заряд по кабелю" },
-                    { val: "15W",   name: "Беспроводная" }
+                images: ["400.png", "401.png", "402.png"],
+                xray: [
+                    ["Толщина", "Толстый кирпич 15 мм", "Ультратонкий 6 мм", "6 мм"],
+                    ["Мощность", "Обычные 5W", "15W MagSafe / 22.5W кабель", "15W / 22.5W"],
+                    ["Цена", "От 1 800 ₽ у других", "1 400 ₽ в Кирове", "Выгода"]
                 ],
-
                 desc: "• Габариты: ультратонкий корпус толщиной ровно 6 мм, разрешён к перевозке в самолёте\n• Зарядка: беспроводная MagSafe до 15W, проводная через Type-C до 22.5W\n• Режимы: поддерживает одновременную зарядку\n• Аккумулятор: Li-Ion, типичная ёмкость 5000 mAh (18.95 Wh), номинальная ёмкость 3000 mAh (5V-2A), номинальная энергия 4900 mAh (18.58 Wh)\n• Разъём: Type-C",
-
                 reviews: [
-                    { author: "Максим", rating: 5, text: "очень тонкий с телефоном в руке лежит удобно и заряжает быстро за 1400 топ" }
+                    { name: "Максим", text: "очень тонкий с телефоном в руке лежит удобно и заряжает быстро за 1400 топ" }
                 ]
             },
-            // ================= КОНЕЦ ТОВАРА 7 =================
-                    // ================= НАЧАЛО ТОВАРА 8 =================
             {
                 id: 8,
-                category: "acc",
-                inStock: true,
-                glow: false,
-                badge: "FineWoven • 490₽",
-                chipName: "FINEWOVEN • N52",
-                name: "Картхолдер MagSafe FineWoven (Ткань)",
+                title: "Картхолдер MagSafe FineWoven (Ткань)",
+                mainCat: "tech",
+                subCat: "acc",
+                isFlash: false,
                 price: 490,
                 oldPrice: 890,
+                marketPrice: 990,
+                duoPrice: 420,
+                minOffer: 440,
+                auction: { active: false, startDate: "2026-12-01", step: 50, minPrice: 420 },
+                inStock: true,
+                badge: "FINEWOVEN • 490₽",
+                chip: "FINEWOVEN • N52",
                 rating: "5.0",
                 reviewsCount: 1,
-
-                // КУДА ВСТАВЛЯТЬ ФОТО:
-                photos: ["500.png"],
-
-                upsell: null,
-
-                whyPrice: "Версия из плотного микротвила FineWoven — на ощупь напоминает замшу, не скользит в руке и смотрится дороже обычной эко-кожи. Удобнее платёжного стикера: не оставляет следов клея, не блокирует беспроводную зарядку и вмещает до 3 карт (основная, кредитка и транспортная для автобуса).",
-                metrics: [
-                    { val: "Ткань",  name: "Микротвил" },
-                    { val: "3 шт",   name: "Вместимость" },
-                    { val: "N52",    name: "Магниты внутри" }
+                images: ["500.png"],
+                xray: [
+                    ["Материал", "Дешёвый кожзам", "Плотный микротвил FineWoven", "FineWoven"],
+                    ["Фиксация", "Слезает в кармане", "Усиленные магниты N52", "N52"],
+                    ["Вместимость", "1 карта", "До 3 карт + проездной", "До 3 карт"]
                 ],
-
                 desc: "• Материал: износостойкий текстиль FineWoven, приятный на ощупь и устойчивый к царапинам\n• Конструкция: усиленный ряд неодимовых магнитов — не слетает при убирании телефона в узкий карман\n• Экранирование: внутренняя защита от размагничивания банковских чипов\n• Совместимость: все модели iPhone с MagSafe (12–16 серии) и чехлы с поддержкой MagSafe",
-
                 reviews: [
-                    { author: "Артем Кощеев", rating: 5, text: "тканевый намного приятнее в руке лежит и с чехлом не скользит" }
+                    { name: "Артем Кощеев", text: "тканевый намного приятнее в руке лежит и с чехлом не скользит" }
                 ]
             },
-            // ================= КОНЕЦ ТОВАРА 8 =================
-                    // ================= НАЧАЛО ТОВАРА 9 =================
             {
                 id: 9,
-                category: "power",
+                title: "Сетевое зарядное устройство 35W (2 USB-C)",
+                mainCat: "tech",
+                subCat: "power",
+                isFlash: false,
+                price: 2900,
+                oldPrice: 3690,
+                marketPrice: 3900,
+                duoPrice: 2650,
+                minOffer: 2700,
+                auction: { active: false, startDate: "2026-12-01", step: 100, minPrice: 2650 },
                 inStock: true,
-                glow: false,
-                badge: "35W • Dual USB-C",
-                chipName: "PD 35W • 2 PORTS",
-                name: "Сетевое зарядное устройство 35W (2 USB-C)",
-                price: 2900, // <-- Поставь свою цену
-                oldPrice: null, // <-- Поставь старую цену или null
-                rating: null,
+                badge: "35W • DUAL USB-C",
+                chip: "PD 35W • 2 PORTS",
+                rating: "5.0",
                 reviewsCount: 0,
-
-                // КУДА ВСТАВЛЯТЬ ФОТО (впиши названия загруженных картинок):
-                photos: ["6000.png","600.png","601.png","602.png","603.png","604.png","605.png"],
-
-                upsell: null,
-
-                whyPrice: "В отличие от обычного блока на 20W с одним разъёмом, здесь сразу два порта USB-C и суммарная мощность 35W — можно одновременно заряжать iPhone и Apple Watch или наушники от одной розетки. Внутри стоит контроллер с 5 уровнями защиты, поэтому блок не греется и не портит аккумулятор телефона.",
-                metrics: [
-                    { val: "35 W",  name: "Мощность" },
-                    { val: "2 шт",  name: "Порта USB-C" },
-                    { val: "5 ур.", name: "Защита платы" }
+                images: ["6000.png", "600.png", "601.png", "602.png", "603.png", "604.png", "605.png"],
+                xray: [
+                    ["Порты", "1 разъём на 20W", "Сразу 2 порта USB-C (35W)", "2 USB-C"],
+                    ["Нагрев", "Сильно греется", "Контроллер с 5 ур. защиты", "Защита платы"],
+                    ["Удобство", "Нужны 2 розетки", "iPhone + Watch от 1 блока", "Универсал"]
                 ],
-
                 desc: "• Мощность: суммарно 35W, поддержка быстрой зарядки Power Delivery\n• Разъёмы: 2 порта USB Type-C — одновременная зарядка двух устройств\n• Безопасность: защита от перегрева, перепада напряжения, перегрузки, короткого замыкания и перенапряжения\n• Материал корпуса: прочный термостойкий пластик\n• Комплектация: сетевое зарядное устройство, документация",
-
                 reviews: []
             },
-            // ================= КОНЕЦ ТОВАРА 9 =================
-                    // ================= НАЧАЛО ТОВАРА 10 =================
             {
                 id: 10,
-                category: "power",
-                inStock: true,
-                glow: false,
-                badge: "25W + Кабель",
-                chipName: "EP-T2510 • SFC",
-                name: "Сетевое ЗУ 25W + кабель Type-C (EP-T2510)",
+                title: "Сетевое ЗУ 25W + кабель Type-C (EP-T2510)",
+                mainCat: "tech",
+                subCat: "power",
+                isFlash: true,
                 price: 900,
                 oldPrice: 1390,
+                marketPrice: 1590,
+                duoPrice: 790,
+                minOffer: 800,
+                auction: { active: false, startDate: "2026-12-01", step: 50, minPrice: 790 },
+                inStock: true,
+                badge: "25W + КАБЕЛЬ",
+                chip: "EP-T2510 • SFC",
                 rating: "5.0",
                 reviewsCount: 3,
-
-                // КУДА ВСТАВЛЯТЬ ФОТО (загрузи фото блока, коробки и фото платы T2510):
-                photos: ["700.png","701.png","702.png","703.png","704.png"],
-
-                upsell: null,
-
-                whyPrice: "На фото в разборе видна полноценная плата T2510 с высокотемпературными конденсаторами на 105°C и фильтрами защиты — блок не свистит, не греется и не уводит сенсор телефона в глюки при зарядке, в отличие от пустых копий за 300₽. В комплекте уже идёт плотный кабель Type-C на 1 метр с пропускной способностью до 80W.",
-                metrics: [
-                    { val: "25 W",   name: "Super Fast" },
-                    { val: "1 метр", name: "Кабель в компл." },
-                    { val: "105°C",  name: "Конденсаторы" }
+                images: ["700.png", "701.png", "702.png", "703.png", "704.png"],
+                xray: [
+                    ["Начинка", "Пустая плата за 300₽", "Плата T2510, кондёры 105°C", "Ориг. плата"],
+                    ["Комплект", "Только блок", "Блок + кабель 1м (до 80W)", "Полный"],
+                    ["Зарядка", "Обычная 10W", "Super Fast Charging 2.0 (25W)", "SFC 25W"]
                 ],
-
                 desc: "• Мощность: 25W, максимальный выходной ток 3А\n• Стандарты: поддержка Super Fast Charging, USB Power Delivery и сверхбыстрой зарядки 2.0 (для Samsung и других смартфонов)\n• Кабель: Type-C to Type-C длиной 1 метр, пропускная способность до 80W, активная передача данных\n• Разъём: 1 порт USB Type-C, цвет чёрный\n• Комплектация: сетевой адаптер, кабель Type-C, документация",
-
                 reviews: [
-                    { author: "Коновалов Илья", rating: 5, text: "на самсунг s23 встала сверхбыстрая зарядка с первого раза блок холодный" },
-                    { author: "s1mple", rating: 5, text: "за 900р сразу с кабелем вообщеr классно" },
-                    { author: "Денис", rating: 5, text: "нормальный плотный провод и сам блок не легкий работает четко" }
+                    { name: "Коновалов Илья", text: "на самсунг s23 встала сверхбыстрая зарядка с первого раза блок холодный" },
+                    { name: "s1mple", text: "за 900р сразу с кабелем вообще классно" },
+                    { name: "Денис", text: "нормальный плотный провод и сам блок не легкий работает четко" }
                 ]
             },
-            // ================= КОНЕЦ ТОВАРА 10 =================
-                        // ================= НАЧАЛО ТОВАРА 11 =================
             {
                 id: 11,
-                category: "audio",
-                inStock: true,
-                glow: false,
-                badge: "Спорт • Экран",
-                chipName: "BT 5.4 • IP57",
-                name: "Беспроводные наушники Tour Pro 7 (Сенсорный кейс)",
+                title: "Беспроводные наушники Tour Pro 7 (Сенсорный кейс)",
+                mainCat: "tech",
+                subCat: "audio",
+                isFlash: false,
                 price: 990,
                 oldPrice: 1590,
-                rating: null,
+                marketPrice: 1790,
+                duoPrice: 890,
+                minOffer: 900,
+                auction: { active: false, startDate: "2026-12-01", step: 50, minPrice: 890 },
+                inStock: true,
+                badge: "СПОРТ • ЭКРАН",
+                chip: "BT 5.4 • IP57",
+                rating: "5.0",
                 reviewsCount: 0,
-
-                // КУДА ВСТАВЛЯТЬ ФОТО (впиши названия загруженных картинок):
-                photos: ["800.png","801.png","803.png","804.png"],
-
-                upsell: null,
-
-                whyPrice: "Отличный вариант для тренировок и пробежек за 990 ₽: защита IP57 не боится пота и дождя, а внутриканальная посадка со сменными амбушюрами плотно держится при беге. На сенсорном экране кейса можно переключить трек, настроить эквалайзер или запустить секундомер — не нужно каждый раз доставать телефон на тренировке.",
-                metrics: [
-                    { val: "IP57",   name: "Защита от пота" },
-                    { val: "6 ч",    name: "На 1 заряде" },
-                    { val: "BT 5.4", name: "Свежий чип" }
+                images: ["800.png", "801.png", "803.png", "804.png"],
+                xray: [
+                    ["Кейс", "Обычный пластик", "Сенсорный экран + эквалайзер", "Смарт-кейс"],
+                    ["Защита", "Боится пота", "Влагозащита IP57 для бега", "IP57"],
+                    ["Чип", "Старый BT 5.0", "Свежий Bluetooth 5.4 + игра", "BT 5.4"]
                 ],
-
                 desc: "• Для спорта: защита от влаги и пыли IP57, плотная посадка в ухе, запасные амбушюры в комплекте\n• Сенсорный экран кейса: управление музыкой, настройка эквалайзера (готовые пресеты), смена обоев и регулировка яркости\n• Режимы и звук: обычный и игровой режим с низкой задержкой, 4 варианта настройки касаний, Bluetooth 5.4 (до 10 м)\n• Доп. функции на кейсе: секундомер для тренировок, набор номера, фонарик, управление камерой телефона, голосовой ассистент, мини-игра\n• Приложение: AI EarLink (смена имени наушников и тонкая настройка)\n• Автономность и комплект: до 6 часов работы на одном заряде, кабель Type-C, амбушюры, документация",
-
+                reviews: []
+            },
+                               {
+                id: 12,
+                title: "Кроссбоди сумка через плечо (Анонс • Бета)",
+                mainCat: "fashion",
+                subCat: "bags",
+                isFlash: false,
+                price: 1590,
+                oldPrice: 2390,
+                marketPrice: 2600,
+                duoPrice: 1390,
+                minOffer: 1450,
+                auction: { active: false, startDate: "2026-12-01", step: 100, minPrice: 1390 },
+                inStock: false,
+                badge: "АНОНС • БЕТА",
+                chip: "БЕТА-ТЕСТ КАТЕГОРИИ",
+                rating: "5.0",
+                reviewsCount: 0,
+                images: [],
+                xray: [
+                    ["Материал", "Тонкая промокаемая ткань", "Плотная водоотталкивающая ткань", "Cordura"],
+                    ["Фурнитура", "Хлипкие бегунки", "Усиленные молнии и карабины", "YKK"],
+                    ["Покупка", "Кот в мешке на WB", "Осмотр швов при встрече в Кирове", "Проверка"]
+                ],
+                desc: "⚠️ АНОНС / БЕТА-РАЗДЕЛ: формируем первую поставку сумок в Киров.\n\n• Компактная повседневная сумка через плечо на каждый день (телефон, паспорт, ключи, пауэрбанк).\n• Оставьте предзаказ со скидкой 200 ₽ — привезу под вас без предоплаты или сообщу первым, когда партия приедет в Киров.",
+                reviews: []
+            },
+            {
+                id: 13,
+                title: "Городской рюкзак / Мессенджер (Анонс • Бета)",
+                mainCat: "fashion",
+                subCat: "bags",
+                isFlash: false,
+                price: 2490,
+                oldPrice: 3590,
+                marketPrice: 3900,
+                duoPrice: 2190,
+                minOffer: 2250,
+                auction: { active: false, startDate: "2026-12-01", step: 100, minPrice: 2190 },
+                inStock: false,
+                badge: "АНОНС • БЕТА",
+                chip: "БЕТА-ТЕСТ КАТЕГОРИИ",
+                rating: "5.0",
+                reviewsCount: 0,
+                images: [],
+                xray: [
+                    ["Спинка", "Мнётся, нет формы", "Уплотнённая спинка + отсек под ноутбук", "Анатомия"],
+                    ["Защита", "Промокает под дождём", "Влагозащитная пропитка + скрытый карман", "Влагозащита"],
+                    ["Покупка", "Ждать и гадать", "Примерка и проверка швов в Кирове", "Примерка"]
+                ],
+                desc: "⚠️ АНОНС / БЕТА-РАЗДЕЛ: тестируем спрос на рюкзаки и сумки для учёбы и города.\n\n• Вместительный формат под ноутбук до 15.6\", плотные лямки, ровная прошивка.\n• Оформите предзаказ со скидкой 200 ₽ или напишите в комментарии желаемую модель — подберём и привезём в Киров.",
                 reviews: []
             }
-            // ================= КОНЕЦ ТОВАРА 11 =================
 
-
-
-
-
-
-            // (ЧТОБЫ ДОБАВИТЬ ТОВАР 6: ПОСТАВЬ ЗАПЯТУЮ ПОСЛЕ } ВЫШЕ И ВСТАВЬ СЮДА НОВЫЙ БЛОК)
         ];
-        // =====================================================================
-        // 3. СИСТЕМНЫЙ КОД ВИТРИНЫ (ЗДЕСЬ НИЧЕГО МЕНЯТЬ НЕ НУЖНО)
-        // =====================================================================
-        let currentCategory = 'all';
-        let cart = [];
-        let selectedSpot = 'У Филармонии';
 
-        const NO_PHOTO_SVG = `
-            <div class="no-photo-stub">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <rect x="3" y="3" width="18" height="18" rx="4" stroke-dasharray="3 3"/>
-                    <circle cx="12" cy="12" r="3"/>
-                </svg>
-                <span>PHOTO SOON</span>
-            </div>
-        `;
+       
+
+        // ==========================================
+        // 3. СИСТЕМНЫЕ ПЕРЕМЕННЫЕ И ИНИЦИАЛИЗАЦИЯ
+        // ==========================================
+        let cart = [];
+        let currentPrimary = "all";
+        let currentSub = "all";
+        let selectedSpot = "У Филармонии";
+        let activeProduct = null;
+        let negotiatedPrices = {}; // Запоминаем выторгованные цены по ID товара
+        let freeDeliveryUnlocked = false;
+
+        document.getElementById("shop-tg-btn").href = `https://t.me{TG_SHOP_CHANNEL}`;
+        document.getElementById("nexus-tg-btn").href = `https://t.me{TG_DEV_CHANNEL}`;
+
+        // Трекер серии визитов (3 дня подряд = бесплатная доставка)
+        function initStreak() {
+            const today = new Date().toDateString();
+            let streak = parseInt(localStorage.getItem("maxi_streak") || "1");
+            const lastVisit = localStorage.getItem("maxi_last_visit");
+
+            if (lastVisit && lastVisit !== today) {
+                const diffDays = Math.floor((new Date(today) - new Date(lastVisit)) / 86400000);
+                if (diffDays === 1) streak = Math.min(streak + 1, 3);
+                else if (diffDays > 1) streak = 1;
+            }
+            localStorage.setItem("maxi_streak", streak);
+            localStorage.setItem("maxi_last_visit", today);
+
+            const badge = document.getElementById("streak-badge");
+            if (streak >= 3) {
+                freeDeliveryUnlocked = true;
+                badge.innerText = "День 3/3 • Доставка 0₽";
+                badge.style.background = "rgba(0, 230, 118, 0.16)";
+                badge.style.color = "#00e676";
+                badge.style.borderColor = "rgba(0, 230, 118, 0.4)";
+            } else {
+                badge.innerText = `День ${streak}/3`;
+            }
+        }
+
+        function showStreakInfo() {
+            if (freeDeliveryUnlocked) {
+                alert("Поздравляем! Вы заходили 3 дня подряд — бесплатная доставка по Кирову активирована и автоматически добавится в заказ.");
+            } else {
+                alert("Заходите на витрину 3 дня подряд, чтобы разблокировать купон на бесплатную доставку по Кирову!");
+            }
+        }
+
+        // Таймер обратного отсчёта до конца дня (для раздела "Товар дня")
+        function startFlashTimer() {
+            setInterval(() => {
+                const now = new Date();
+                const end = new Date();
+                end.setHours(23, 59, 59, 999);
+                const diff = Math.max(0, end - now);
+                const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+                const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+                const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+                document.getElementById("flash-timer").innerText = `${h}:${m}:${s}`;
+            }, 1000);
+        }
+
+        // Расчёт актуальной цены (с учётом обратного аукциона и торга)
+        function getActualPrice(item) {
+            if (negotiatedPrices[item.id]) return negotiatedPrices[item.id];
+            if (item.auction && item.auction.active) {
+                const start = new Date(item.auction.startDate);
+                const daysPassed = Math.max(0, Math.floor((new Date() - start) / 86400000));
+                const steps = Math.floor(daysPassed / 3);
+                const dropped = item.price - (steps * item.auction.step);
+                return Math.max(item.auction.minPrice, dropped);
+            }
+            return item.price;
+        }
+
+        // ==========================================
+        // 4. ДВУХУРОВНЕВАЯ НАВИГАЦИЯ И РЕНДЕР КАТАЛОГА
+        // ==========================================
+        function selectPrimaryTab(tab, btn) {
+            currentPrimary = tab;
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            document.getElementById("sub-tech").classList.remove("visible");
+            document.getElementById("sub-fashion").classList.remove("visible");
+            document.getElementById("flash-banner").classList.remove("visible");
+
+            if (tab === "tech") {
+                currentSub = "tech_all";
+                document.getElementById("sub-tech").classList.add("visible");
+                resetSubChips("sub-tech");
+            } else if (tab === "fashion") {
+                currentSub = "fashion_all";
+                document.getElementById("sub-fashion").classList.add("visible");
+                resetSubChips("sub-fashion");
+            } else if (tab === "flash") {
+                currentSub = "flash";
+                document.getElementById("flash-banner").classList.add("visible");
+            } else {
+                currentSub = "all";
+            }
+            renderCatalog();
+        }
+
+        function resetSubChips(containerId) {
+            const chips = document.getElementById(containerId).querySelectorAll(".sub-chip");
+            chips.forEach((c, i) => c.classList.toggle("active", i === 0));
+        }
+
+        function selectSubCat(sub, btn) {
+            currentSub = sub;
+            btn.parentElement.querySelectorAll(".sub-chip").forEach(c => c.classList.remove("active"));
+            btn.classList.add("active");
+            renderCatalog();
+        }
 
         function renderCatalog() {
-            const catalogEl = document.getElementById('catalog');
-            catalogEl.innerHTML = '';
+            const box = document.getElementById("catalog");
+            box.innerHTML = "";
 
-            const filtered = currentCategory === 'all'
-                ? products
-                : products.filter(p => p.category === currentCategory);
+            const filtered = PRODUCTS.filter(p => {
+                if (currentPrimary === "all") return true;
+                if (currentPrimary === "flash") return p.isFlash;
+                if (currentPrimary === "tech") {
+                    return currentSub === "tech_all" ? p.mainCat === "tech" : p.subCat === currentSub;
+                }
+                if (currentPrimary === "fashion") {
+                    return currentSub === "fashion_all" ? p.mainCat === "fashion" : p.subCat === currentSub;
+                }
+                return true;
+            });
 
             filtered.forEach(item => {
-                const hasPhotos = item.photos && item.photos.length > 0;
-                const mediaHtml = hasPhotos
-                    ? `<img src="${item.photos[0]}" alt="${item.name}">`
-                    : NO_PHOTO_SVG;
+                const actualPrice = getActualPrice(item);
+                const saved = item.marketPrice ? (item.marketPrice - actualPrice) : 0;
+                const badgeClass = !item.inStock ? "badge sold" : (item.auction && item.auction.active ? "badge auction" : "badge");
+                const badgeText = !item.inStock ? "ПОД ЗАКАЗ" : item.badge;
 
-                const card = document.createElement('div');
-                let cardClasses = 'card';
-                if (item.glow && item.inStock) cardClasses += ' glow-card';
-                if (!item.inStock) cardClasses += ' sold-out';
-                card.className = cardClasses;
-                card.onclick = () => openModal(item);
-
-                const badgeHtml = !item.inStock
-                    ? `<span class="badge-tag badge-sold">${item.badge || 'Разобрали'}</span>`
-                    : (item.badge ? `<span class="badge-tag">${item.badge}</span>` : '');
+                const card = document.createElement("div");
+                card.className = `card ${item.isFlash ? "glow-card" : ""} ${!item.inStock ? "sold-out" : ""}`;
+                card.onclick = () => openProductModal(item.id);
 
                 card.innerHTML = `
                     <div class="card-media">
-                        ${badgeHtml}
-                        ${mediaHtml}
-                        ${item.chipName ? `<span class="chip-spec-tag">${item.chipName}</span>` : ''}
-                        <span class="photo-count">${hasPhotos ? item.photos.length + ' ФОТО' : '0 ФОТО'}</span>
+                        <span class="${badgeClass}">${badgeText}</span>
+                        <span class="chip-tag">${item.chip}</span>
+                        ${item.images[0] ? `<img src="${item.images[0]}" loading="lazy">` : `<div class="no-photo">ФОТО СКОРО</div>`}
                     </div>
                     <div class="card-body">
                         <div class="price-row">
-                            <span class="price-new">${item.price} ₽</span>
-                            ${item.oldPrice ? `<span class="price-old">${item.oldPrice} ₽</span>` : ''}
+                            <span class="price-now">${actualPrice.toLocaleString()} ₽</span>
+                            <span class="price-old">${item.oldPrice.toLocaleString()} ₽</span>
                         </div>
-                        <div class="card-title">${item.name}</div>
-                        <div class="rating-row">
-                            <span class="star">★</span> <b>${item.rating}</b> • ${item.reviewsCount} отз.
+                        ${saved > 0 ? `<div class="saving-tag">Выгода ${saved.toLocaleString()} ₽ от Ozon</div>` : ""}
+                        <div class="card-title">${item.title}</div>
+                        <div class="card-meta">
+                            <span><span class="star">★</span> ${item.rating} (${item.reviewsCount})</span>
+                            <span>${item.inStock ? "Киров" : "4–5 дн."}</span>
                         </div>
                     </div>
                 `;
-                catalogEl.appendChild(card);
+                box.appendChild(card);
             });
         }
 
-        function filterCategory(cat, btn) {
-            currentCategory = cat;
-            document.querySelectorAll('.chip').forEach(c => {
-                if (!c.classList.contains('chip-random')) c.classList.remove('active');
-            });
-            btn.classList.add('active');
-            renderCatalog();
-        }
+        // ==========================================
+        // 5. КАРТОЧКА ТОВАРА, РЕНТГЕН И ОНЛАЙН-ТОРГ
+        // ==========================================
+        function openProductModal(id) {
+            const item = PRODUCTS.find(p => p.id === id);
+            activeProduct = item;
+            const actualPrice = getActualPrice(item);
 
-        function shuffleProducts() {
-            for (let i = products.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [products[i], products[j]] = [products[j], products[i]];
-            }
-            renderCatalog();
-        }
+            // Галерея
+            const gallery = document.getElementById("modal-gallery");
+            gallery.innerHTML = item.images.map((url, idx) => `
+                <div class="gallery-slide">
+                    <img src="${url}">
+                    <span class="slide-counter">${idx + 1} / ${item.images.length}</span>
+                </div>
+            `).join("");
 
-        function openModal(item) {
-            const gallery = document.getElementById('modal-gallery');
-            gallery.innerHTML = '';
+            document.getElementById("modal-price").innerText = `${actualPrice.toLocaleString()} ₽`;
+            document.getElementById("modal-old-price").innerText = `${item.oldPrice.toLocaleString()} ₽`;
+            document.getElementById("modal-title").innerText = item.title;
 
-            if (item.photos && item.photos.length > 0) {
-                item.photos.slice(0, 10).forEach((photo, idx) => {
-                    const slide = document.createElement('div');
-                    slide.className = 'gallery-slide';
-                    slide.innerHTML = `<img src="${photo}" alt="${item.name}"><span class="slide-counter">${idx + 1} / ${item.photos.length}</span>`;
-                    gallery.appendChild(slide);
-                });
+            // Блок обратного аукциона
+            const auctionBox = document.getElementById("modal-auction-box");
+            if (item.auction && item.auction.active && item.inStock) {
+                auctionBox.style.display = "block";
+                auctionBox.innerHTML = `<b>Обратный аукцион активен:</b> Цена падает на ${item.auction.step} ₽ каждые 3 дня, пока товар не заберут. Текущая цена: <b>${actualPrice.toLocaleString()} ₽</b> (ниже ${item.auction.minPrice.toLocaleString()} ₽ не опустится).`;
             } else {
-                gallery.innerHTML = `<div class="gallery-slide">${NO_PHOTO_SVG}</div>`;
+                auctionBox.style.display = "none";
             }
 
-            document.getElementById('modal-price').innerText = `${item.price} ₽`;
-            document.getElementById('modal-old-price').innerText = item.oldPrice ? `${item.oldPrice} ₽` : '';
-            document.getElementById('modal-title').innerText = item.name;
-            document.getElementById('modal-why').innerText = item.whyPrice;
-            document.getElementById('modal-desc').innerText = item.desc;
-
-            const upsellBox = document.getElementById('modal-upsell');
-            if (item.upsell && item.inStock) {
-                upsellBox.style.display = 'flex';
-                document.getElementById('upsell-text').innerText = `${item.upsell.text} (+${item.upsell.price} ₽)`;
-                const upBtn = document.getElementById('upsell-add-btn');
-                upBtn.innerText = '+ ДОБАВИТЬ';
-                upBtn.onclick = () => {
-                    addToCart({ name: item.upsell.name, price: item.upsell.price });
-                    upBtn.innerText = 'ДОБАВЛЕНО';
-                };
-            } else {
-                upsellBox.style.display = 'none';
-            }
-
-            const metricsBox = document.getElementById('modal-metrics');
-            metricsBox.innerHTML = '';
-            (item.metrics || []).forEach(m => {
-                metricsBox.innerHTML += `<div class="metric-tile"><div class="metric-val">${m.val}</div><div class="metric-name">${m.name}</div></div>`;
-            });
-
-            const revBox = document.getElementById('modal-reviews');
-            revBox.innerHTML = '';
-            item.reviews.forEach(r => {
-                revBox.innerHTML += `<div class="review-card"><div class="review-head"><span>${r.author}</span><span class="star">${'★'.repeat(r.rating)}</span></div><div class="review-text">${r.text}</div></div>`;
-            });
-
-            const addBtn = document.getElementById('modal-add-cart-btn');
-            const buyBtn = document.getElementById('modal-buy-btn');
-
+            // Калькулятор выгоды
+            const econBox = document.getElementById("modal-economy-box");
+            if (item.marketPrice > actualPrice) {
+                const diff = item.marketPrice - actualPrice;
+                econBox.style.display = "block";
+econBox.innerHTML = Средняя цена на маркетплейсах за эту сборку — <b>${item.marketPrice.toLocaleString()} ₽</b>. Покупая в Кирове с проверкой, вы экономите <b>${diff.toLocaleString()} ₽</b>.;
+} else {
+econBox.style.display = "нет";// Нижние кнопки действия
+            const footer = document.getElementById("modal-footer-btns");
             if (item.inStock) {
-                addBtn.style.display = 'block';
-                addBtn.onclick = () => {
-                    addToCart({ name: item.name, price: item.price });
-                    closeModal('product-modal');
-                };
-                buyBtn.innerText = 'ЗАБРАТЬ СЕЙЧАС';
-                buyBtn.onclick = () => {
-                    cart = [{ name: item.name, price: item.price }];
-                    updateCartUI();
-                    closeModal('product-modal');
-                    openCheckout();
-                };
+                footer.innerHTML = `
+                    <button class="btn-sec" onclick="addToCart(${item.id}, ${actualPrice}, 'Обычная покупка')">+ В КОРЗИНУ</button>
+                    <button class="btn-sec" onclick="addToCart(${item.id}, 300, 'Бронь до ЗП (остаток ${actualPrice - 300}₽)')">БРОНЬ 300₽</button>
+                    <button class="btn-main" onclick="buyNow(${item.id}, ${actualPrice})">ЗАБРАТЬ СЕЙЧАС</button>
+                `;
             } else {
-                addBtn.style.display = 'none';
-                buyBtn.innerText = 'БРОНЬ ИЗ НОВОГО ПРИВОЗА';
-                buyBtn.onclick = () => {
-                    const text = encodeURIComponent(`Привет! Хочу забронировать из ближайшего привоза в Кирове:\n— ${item.name} (${item.price} ₽)`);
-                    window.open(`https://t.me{SELLER_USERNAME}?text=${text}`, '_blank');
-                };
+                const prePrice = actualPrice - 200;
+                footer.innerHTML = `
+                    <button class="btn-main" onclick="buyNow(${item.id}, ${prePrice}, 'Предзаказ со скидкой 200₽')">ОФОРМИТЬ ПРЕДЗАКАЗ (${prePrice.toLocaleString()} ₽)</button>
+                `;
             }
 
-            document.getElementById('product-modal').style.display = 'flex';
-        }
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
+            openModal("product-modal");
         }
 
-        function addToCart(productObj) {
-            cart.push(productObj);
-            updateCartUI();
+        function toggleBargain() {
+            const p = document.getElementById("bargain-panel");
+            p.style.display = p.style.display === "block" ? "none" : "block";
         }
 
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            updateCartUI();
-            if (cart.length === 0) {
-                closeModal('checkout-modal');
-            } else {
-                renderCheckoutItems();
-            }
-        }
+        function checkBargain() {
+            const val = parseInt(document.getElementById("bargain-input").value);
+            const msg = document.getElementById("bargain-msg");
+            const item = activeProduct;
+            const current = getActualPrice(item);
 
-        function updateCartUI() {
-            const bar = document.getElementById('floating-cart');
-            if (cart.length === 0) {
-                bar.style.display = 'none';
+            if (!val || val <= 0) {
+                msg.style.color = "#ff8095";
+                msg.innerText = "Введите корректную сумму цифрами.";
                 return;
             }
-            const total = cart.reduce((sum, item) => sum + item.price, 0);
-            document.getElementById('cart-count-text').innerText = `Корзина: ${cart.length} шт.`;
-            document.getElementById('cart-total-text').innerText = `${total} ₽ ->`;
-            bar.style.display = 'flex';
+            if (val >= current) {
+                msg.style.color = "#00e676";
+                msg.innerText = "Эта цена и так не выше витринной! Можете смело забирать.";
+                return;
+            }
+            if (val >= item.minOffer) {
+                negotiatedPrices[item.id] = val;
+                openProductModal(item.id);
+                document.getElementById("bargain-panel").style.display = "block";
+                document.getElementById("bargain-msg").style.color = "#00e676";
+                document.getElementById("bargain-msg").innerText = `Договорились! Фиксируем вашу личную цену ${val.toLocaleString()} ₽ на 2 часа. Добавляйте в корзину!`;
+            } else {
+                msg.style.color = "#ffb800";
+                msg.innerText = `За ${val.toLocaleString()} ₽ даже оптовики в Москве не отдают. Минимальный порог по-братски для этой модели — ${item.minOffer.toLocaleString()} ₽.`;
+            }
+        }// ==========================================
+        // 6. КОРЗИНА И ОФОРМЛЕНИЕ ЗАКАЗА
+        // ==========================================
+        function addToCart(id, price, note) {
+            const item = PRODUCTS.find(p => p.id === id);
+            cart.push({ title: item.title, price: price, note: note });
+            updateFloatingCart();
+            closeModal("product-modal");
         }
 
-        function openCheckout() {
-            renderCheckoutItems();
-            document.getElementById('checkout-modal').style.display = 'flex';
+        function addDuoToCart(item) {
+            cart.push({
+                title: `${item.title} (Комплект 2 шт. "Вдвоём с другом")`,
+                price: item.duoPrice * 2,
+                note: `По ${item.duoPrice.toLocaleString()} ₽ за шт.`
+            });
+            updateFloatingCart();
+            closeModal("product-modal");
+            openCheckout();
         }
 
-        function renderCheckoutItems() {
-            const box = document.getElementById('checkout-items');
-            box.innerHTML = '';
-            let total = 0;
+        function buyNow(id, price, note = "Обычная покупка") {
+            const item = PRODUCTS.find(p => p.id === id);
+            cart.push({ title: item.title, price: price, note: note });
+            updateFloatingCart();
+            closeModal("product-modal");
+            openCheckout();
+        }
 
-            cart.forEach((item, idx) => {
-                total += item.price;
-                box.innerHTML += `
-                    <div class="cart-item-row">
+        function removeFromCart(idx) {
+            cart.splice(idx, 1);
+            updateFloatingCart();
+            if (cart.length === 0) closeModal("checkout-modal");
+            else renderCheckout();
+        }
+
+        function updateFloatingCart() {
+            const bar = document.getElementById("floating-cart");
+            if (cart.length === 0) {
+                bar.style.display = "none";
+                return;
+            }
+            const total = cart.reduce((sum, i) => sum + i.price, 0);
+            bar.style.display = "flex";
+            document.getElementById("cart-count-text").innerText = `Корзина: ${cart.length} шт.`;
+            document.getElementById("cart-total-text").innerText = `${total.toLocaleString()} ₽ ->`;
+
+            const hint = document.getElementById("cart-gift-hint");
+            if (total >= 5000) {
+                hint.innerText = "Подарок разблокирован: Картхолдер MagSafe (0 ₽)!";
+            } else {
+                hint.innerText = `До подарка от 5000 ₽ осталось ${(5000 - total).toLocaleString()} ₽`;
+            }
+        }function openCheckout() {
+            renderCheckout();
+            openModal("checkout-modal");
+        }
+
+        function renderCheckout() {
+            const box = document.getElementById("checkout-items");
+            let baseSum = 0;
+
+            box.innerHTML = cart.map((item, idx) => {
+                baseSum += item.price;
+                return `
+                    <div class="cart-row">
                         <div>
-                            <div class="cart-item-name">${item.name}</div>
-                            <div class="cart-item-price">${item.price} ₽</div>
+                            <div style="font-size: 12px; font-weight: 600;">${item.title}</div>
+                            <div style="font-size: 11px; color: var(--text-sec);">${item.note} • <b>${item.price.toLocaleString()} ₽</b></div>
                         </div>
-                        <button class="cart-del" onclick="removeFromCart(${idx})">Убрать</button>
+                        <button class="cart-del" onclick="removeFromCart(${idx})">✕</button>
                     </div>
                 `;
-            });
+            }).join("");
 
-            document.getElementById('confirm-order-btn').innerText = `ОФОРМИТЬ НА ${total} ₽`;
+            // Шкала подарка от 5000 руб
+            const pct = Math.min(100, Math.round((baseSum / 5000) * 100));
+            document.getElementById("gift-progress-bar").style.width = `${pct}%`;
+            const giftText = document.getElementById("gift-progress-text");
+
+            if (baseSum >= 5000) {
+                giftText.innerHTML = "Подарок добавлен в заказ: <b>Картхолдер MagSafe (0 ₽)</b>!";
+                giftText.style.color = "#00e676";
+            } else {
+                giftText.innerHTML = `До бесплатного <b>Картхолдера MagSafe</b> осталось <b>${(5000 - baseSum).toLocaleString()} ₽</b>`;
+                giftText.style.color = "#ffe082";
+            }
+
+            // Поле для подарочной упаковки
+            const packChecked = document.getElementById("opt-pack").checked;
+            document.getElementById("pack-details-box").style.display = packChecked ? "block" : "none";
+
+            // Подсчёт финальной суммы
+            let finalSum = baseSum;
+            if (packChecked) finalSum += 150;
+            if (document.getElementById("opt-vip").checked) finalSum += 290;
+
+            const promoCode = document.getElementById("promo-input").value.trim().toUpperCase();
+            if (PROMO_CODES[promoCode]) {
+                finalSum = Math.max(0, finalSum - PROMO_CODES[promoCode]);
+            }
+
+            document.getElementById("confirm-order-btn").innerText = `ОТПРАВИТЬ ЗАКАЗ (${finalSum.toLocaleString()} ₽)`;
         }
 
-        function selectSpot(spotName, btn) {
-            selectedSpot = spotName;
-            document.querySelectorAll('.spot-btn').forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-        }
+        // Пересчёт при вводе промокода на лету
+        document.getElementById("promo-input").addEventListener("input", renderCheckout);
 
-        function sendOrderToTg() {
+        function selectSpot(spot, btn) {
+            selectedSpot = spot;
+            document.querySelectorAll(".spot-btn").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+        }function sendOrderToTg() {
             if (cart.length === 0) return;
 
-            let total = 0;
-            const itemsList = cart.map((item, i) => {
-                total += item.price;
-                return `${i + 1}. ${item.name} — ${item.price} ₽`;
-            }).join('\n');
+            let baseSum = cart.reduce((s, i) => s + i.price, 0);
+            let finalSum = baseSum;
+            let lines = ["Новый заказ с витрины MAXI.STORE 43 (Киров):", ""];
 
-            const note = document.getElementById('order-note').value.trim();
-            const noteLine = note ? `\nПожелание: ${note}` : '';
+            cart.forEach((item, i) => {
+                lines.push(`${i + 1}. ${item.title} — ${item.price.toLocaleString()} ₽ (${item.note})`);
+            });
 
-            const message = `Привет! Новый заказ с витрины ВЯТКА.TECH:\n\n${itemsList}\n\nИтого: ${total} ₽\nМесто встречи: ${selectedSpot}${noteLine}`;
-            const tgUrl = "https://t.me" + "/" + SELLER_USERNAME + "?text=" + encodeURIComponent(message);
+            if (baseSum >= 5000) {
+                lines.push("Подарок от 5000 ₽: Картхолдер MagSafe (0 ₽)");
+            }
 
-            window.open(tgUrl, '_blank');
+            if (document.getElementById("opt-pack").checked) {
+                finalSum += 150;
+                const packNote = document.getElementById("pack-note").value.trim();
+                lines.push(`Подарочная упаковка (+150 ₽)${packNote ? ` | Открытка: ${packNote}` : ""}`);
+            }
+
+            if (document.getElementById("opt-vip").checked) {
+                finalSum += 290;
+                lines.push("VIP-пакет: Гарантия 6 мес. + доступ в закрытый ТГК (+290 ₽)");
+            }
+
+            const promoCode = document.getElementById("promo-input").value.trim().toUpperCase();
+            if (PROMO_CODES[promoCode]) {
+                finalSum = Math.max(0, finalSum - PROMO_CODES[promoCode]);
+                lines.push(`Промокод ${promoCode}: скидка -${PROMO_CODES[promoCode]} ₽`);
+            }
+
+            const refUser = document.getElementById("ref-input").value.trim();
+            if (refUser) {
+                lines.push(`По рекомендации друга: ${refUser} (бонус 200 ₽ обоим)`);
+            }
+
+            if (freeDeliveryUnlocked) {
+                lines.push("Бонус за 3 дня визитов: Бесплатная доставка по Кирову (0 ₽)");
+            }
+
+            const note = document.getElementById("order-note").value.trim();
+            lines.push("");
+            lines.push(`Место встречи: ${selectedSpot}`);
+            if (note) lines.push(`Комментарий: ${note}`);
+            lines.push(`ИТОГО К ОПЛАТЕ: ${finalSum.toLocaleString()} ₽`);
+
+                        const url = "https://t.me" + TG_MANAGER + "?text=" + encodeURIComponent(lines.join("\n"));
+
+            window.open(url, "_blank");
         }
 
+        function sendConciergeToTg() {
+            const link = document.getElementById("concierge-link").value.trim();
+            const price = document.getElementById("concierge-price").value.trim();
+            if (!link) {
+                alert("Укажите название товара или вставьте ссылку с Ozon/WB.");
+                return;
+            }
+                       window.open("https://t.me" + TG_MANAGER + "?text=" + encodeURIComponent(text), "_blank");
+
+            window.open(`https://t.me{TG_MANAGER}?text=${encodeURIComponent(text)}`, "_blank");
+            closeModal("concierge-modal");
+        }
+
+        function openModal(id) {
+            document.getElementById(id).style.display = "flex";
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        // Запуск всех систем при загрузке страницы
+        initStreak();
+        startFlashTimer();
         renderCatalog();
     </script>
-    <script src="https://telegram.org" async onload="if(window.Telegram && window.Telegram.WebApp){window.Telegram.WebApp.expand();}"></script>
 </body>
 </html>
