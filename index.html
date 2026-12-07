@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MAXI.STORE 43 — Отборные товары в Кирове</title>
-        <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
+
     <style>
         :root {
             --bg-main: #08080a; --bg-card: rgba(18, 18, 24, 0.94); --bg-elevated: #1c1c25;
@@ -1070,12 +1071,43 @@
 
             // Калькулятор выгоды
             const econBox = document.getElementById("modal-economy-box");
-            if (item.marketPrice > actualPrice) {
+                        if (item.marketPrice > actualPrice) {
                 const diff = item.marketPrice - actualPrice;
                 econBox.style.display = "block";
-econBox.innerHTML = Средняя цена на маркетплейсах за эту сборку — <b>${item.marketPrice.toLocaleString()} ₽</b>. Покупая в Кирове с проверкой, вы экономите <b>${diff.toLocaleString()} ₽</b>.;
-} else {
-econBox.style.display = "нет";// Нижние кнопки действия
+                econBox.innerHTML = "Средняя цена на маркетплейсах за эту сборку — <b>" + item.marketPrice.toLocaleString() + " ₽</b>. Покупая в Кирове с проверкой, вы экономите <b>" + diff.toLocaleString() + " ₽</b>.";
+            } else {
+                econBox.style.display = "none";
+            }
+
+            // Кнопки "Вдвоём с другом" и "Торг"
+            const specActions = document.getElementById("modal-special-actions");
+            document.getElementById("bargain-panel").style.display = "none";
+            document.getElementById("bargain-msg").innerText = "";
+            document.getElementById("bargain-input").value = "";
+
+            if (item.inStock) {
+                specActions.style.display = "grid";
+                document.getElementById("duo-price-label").innerText = item.duoPrice.toLocaleString() + " ₽/шт при покупке 2 шт.";
+                document.getElementById("btn-duo").onclick = () => addDuoToCart(item);
+            } else {
+                specActions.style.display = "none";
+            }
+
+            // Таблица Рентген 1 в 1
+            const xrayTable = document.getElementById("modal-xray");
+            let xrayRows = "<tr><th>Параметр</th><th>Дешёвая копия</th><th>Наша сборка</th><th>Оригинал</th></tr>";
+            item.xray.forEach(r => {
+                xrayRows += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td class='our-col'>" + r[2] + "</td><td>" + r[3] + "</td></tr>";
+            });
+            xrayTable.innerHTML = xrayRows;
+
+            document.getElementById("modal-desc").innerText = item.desc;
+            document.getElementById("modal-reviews").innerHTML = item.reviews.map(r => 
+                "<div class='review-card'><div class='review-head'><span>" + r.name + "</span><span class='star'>★★★★★</span></div><div class='review-text'>" + r.text + "</div></div>"
+            ).join("");
+
+            // Нижние кнопки действия
+
             const footer = document.getElementById("modal-footer-btns");
             if (item.inStock) {
                 footer.innerHTML = `
