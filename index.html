@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MAXI.STORE 43 — Отборные товары в Кирове</title>
+    <script src="https://telegram.org"></script>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
+
 
     <style>
         :root {
@@ -32,7 +34,8 @@
         }
         .header {
             background: rgba(10, 10, 14, 0.94); backdrop-filter: blur(20px);
-            padding: 12px 16px; position: sticky; top: 0; z-index: 30;
+            padding: calc(env(safe-area-inset-top, 0px) + 46px) 16px 12px;
+
             border-bottom: 1px solid var(--border);
         }
         .header-inner { max-width: 640px; margin: 0 auto; }
@@ -1268,7 +1271,17 @@
             selectedSpot = spot;
             document.querySelectorAll(".spot-btn").forEach(b => b.classList.remove("selected"));
             btn.classList.add("selected");
-        }function sendOrderToTg() {
+        }
+        function openTgChat(text) {
+            const url = "https://t.me" + "MaXiLaRd?text=" + encodeURIComponent(text);
+            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+                window.Telegram.WebApp.openTelegramLink(url);
+            } else {
+                window.location.href = url;
+            }
+        }
+
+        function sendOrderToTg() {
             if (cart.length === 0) return;
 
             let baseSum = cart.reduce((s, i) => s + i.price, 0);
@@ -1276,7 +1289,7 @@
             let lines = ["Новый заказ с витрины MAXI.STORE 43 (Киров):", ""];
 
             cart.forEach((item, i) => {
-                lines.push(`${i + 1}. ${item.title} — ${item.price.toLocaleString()} ₽ (${item.note})`);
+                lines.push((i + 1) + ". " + item.title + " — " + item.price.toLocaleString() + " ₽ (" + item.note + ")");
             });
 
             if (baseSum >= 5000) {
@@ -1286,7 +1299,7 @@
             if (document.getElementById("opt-pack").checked) {
                 finalSum += 150;
                 const packNote = document.getElementById("pack-note").value.trim();
-                lines.push(`Подарочная упаковка (+150 ₽)${packNote ? ` | Открытка: ${packNote}` : ""}`);
+                lines.push("Подарочная упаковка (+150 ₽)" + (packNote ? " | Открытка: " + packNote : ""));
             }
 
             if (document.getElementById("opt-vip").checked) {
@@ -1297,12 +1310,12 @@
             const promoCode = document.getElementById("promo-input").value.trim().toUpperCase();
             if (PROMO_CODES[promoCode]) {
                 finalSum = Math.max(0, finalSum - PROMO_CODES[promoCode]);
-                lines.push(`Промокод ${promoCode}: скидка -${PROMO_CODES[promoCode]} ₽`);
+                lines.push("Промокод " + promoCode + ": скидка -" + PROMO_CODES[promoCode] + " ₽");
             }
 
             const refUser = document.getElementById("ref-input").value.trim();
             if (refUser) {
-                lines.push(`По рекомендации друга: ${refUser} (бонус 200 ₽ обоим)`);
+                lines.push("По рекомендации друга: " + refUser + " (бонус 200 ₽ обоим)");
             }
 
             if (freeDeliveryUnlocked) {
@@ -1311,13 +1324,11 @@
 
             const note = document.getElementById("order-note").value.trim();
             lines.push("");
-            lines.push(`Место встречи: ${selectedSpot}`);
-            if (note) lines.push(`Комментарий: ${note}`);
-            lines.push(`ИТОГО К ОПЛАТЕ: ${finalSum.toLocaleString()} ₽`);
+            lines.push("Место встречи: " + selectedSpot);
+            if (note) lines.push("Комментарий: " + note);
+            lines.push("ИТОГО К ОПЛАТЕ: " + finalSum.toLocaleString() + " ₽");
 
-                        const url = "https://t.me" + TG_MANAGER + "?text=" + encodeURIComponent(lines.join("\n"));
-
-            window.open(url, "_blank");
+            openTgChat(lines.join("\n"));
         }
 
         function sendConciergeToTg() {
@@ -1327,11 +1338,11 @@
                 alert("Укажите название товара или вставьте ссылку с Ozon/WB.");
                 return;
             }
-                       window.open("https://t.me" + TG_MANAGER + "?text=" + encodeURIComponent(text), "_blank");
-
-            window.open(`https://t.me{TG_MANAGER}?text=${encodeURIComponent(text)}`, "_blank");
+            const text = "Запрос «Найти дешевле Ozon/WB»:\nТовар: " + link + "\nЦена на маркетплейсе: " + (price || "не указана") + "\n\nПодскажи, за сколько сможешь привезти в Киров?";
+            openTgChat(text);
             closeModal("concierge-modal");
         }
+
 
         function openModal(id) {
             document.getElementById(id).style.display = "flex";
