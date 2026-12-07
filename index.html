@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MAXI.STORE 43 — Отборные товары в Кирове</title>
-    <script src="https://telegram.org"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -34,8 +34,8 @@
         }
         .header {
             background: rgba(10, 10, 14, 0.94); backdrop-filter: blur(20px);
-            padding: calc(env(safe-area-inset-top, 0px) + 46px) 16px 12px;
-
+            padding: calc(env(safe-area-inset-top, 0px) + 56px) 16px 12px;
+            position: sticky; top: 0; z-index: 30;
             border-bottom: 1px solid var(--border);
         }
         .header-inner { max-width: 640px; margin: 0 auto; }
@@ -1273,14 +1273,13 @@
             btn.classList.add("selected");
         }
         function openTgChat(text) {
-            const url = "https://t.me" + "MaXiLaRd?text=" + encodeURIComponent(text);
+            const url = "https://t.me" + String.fromCharCode(47) + "MaXiLaRd?text=" + encodeURIComponent(text);
             if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
                 window.Telegram.WebApp.openTelegramLink(url);
             } else {
                 window.location.href = url;
             }
         }
-
         function sendOrderToTg() {
             if (cart.length === 0) return;
 
